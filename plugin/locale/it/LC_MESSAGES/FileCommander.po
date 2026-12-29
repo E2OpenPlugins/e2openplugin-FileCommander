@@ -1,0 +1,1675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Enigma2 FileCommand Plugin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 13:56+0100\n"
+"PO-Revision-Date: 2026-12-29 18:45+0100\n"
+"Last-Translator: Belfagor2005 <72314956+Belfagor2005@users.noreply.github.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../addons/key_actions.py:408
+#, python-format
+msgid ""
+"\n"
+"optional parameter:\n"
+"%s"
+msgstr ""
+"\n"
+"parametro opzionale:\n"
+"%s"
+
+#: ../addons/key_actions.py:174
+#, python-format
+msgid " ('%s') finished successefully."
+msgstr " ('%s') terminato correttamente."
+
+#: ../addons/key_actions.py:160
+#, python-format
+msgid " ('%s') finished with error messages."
+msgstr " ('%s') terminato con messaggi di errore."
+
+#: ../addons/key_actions.py:157
+#, python-format
+msgid " ('%s') finished with error number [%d]."
+msgstr " ('%s') terminato con errore numero [%d]."
+
+#: ../ui.py:1812 ../ui.py:1847
+#, python-format
+msgid " - %d element exist! Overwrite"
+msgid_plural " - %d elements exist! Overwrite"
+msgstr[0] " - %d elemento esiste! Sovrascrivere"
+msgstr[1] " - %d elementi esistono! Sovrascrivere"
+
+#: ../ui.py:986 ../ui.py:1048
+msgid " - file exist! Overwrite"
+msgstr " - il file esiste! Sovrascrivere"
+
+#: ../ui.py:990 ../ui.py:1052
+msgid " - folder exist! Overwrite"
+msgstr " - la cartella esiste! Sovrascrivere"
+
+#: ../addons/key_actions.py:745
+msgid " or save the picture additionally to a file"
+msgstr " o salvare anche l'immagine in un file"
+
+#: ../ui.py:312
+#, python-format
+msgid "%d GB"
+msgstr "%d GB"
+
+#: ../ui.py:310
+#, python-format
+msgid "%d MB"
+msgstr "%d MB"
+
+#: ../ui.py:308
+#, python-format
+msgid "%d kB"
+msgstr "%d kB"
+
+#: ../addons/key_actions.py:139
+msgid "%d.%m.%Y, %H:%M:%S"
+msgstr "%d.%m.%Y, %H:%M:%S"
+
+#: ../addons/key_actions.py:351
+#, python-format
+msgid "%s"
+msgstr "%s"
+
+#: ../ui.py:2026
+#, python-format
+msgid "%s (%04o)"
+msgstr "%s (%04o)"
+
+#: ../addons/key_actions.py:334 ../addons/key_actions.py:352 ../addons/key_actions.py:353 ../addons/key_actions.py:354
+#, python-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#: ../addons/unarchiver.py:189
+#, python-format
+msgid "%s - extraction errors."
+msgstr "%s - errori di estrazione."
+
+#: ../addons/unrar.py:63
+#, python-format
+msgid "%s is password protected."
+msgstr "%s è protetto da password."
+
+#: ../addons/unarchiver.py:200
+#, python-format
+msgid "%s successfully extracted."
+msgstr "%s estratto con successo."
+
+#: ../addons/key_actions.py:447 ../addons/key_actions.py:751
+#, python-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: ../addons/key_actions.py:552
+#, python-format
+msgid "'%s' not installed and no known package"
+msgstr "'%s' non è installato e non esiste un pacchetto noto"
+
+#: ../ui.py:200 ../ui.py:1408
+msgid "'Group selection' and 'Invert selection' in Multiselection mode can work with directories too."
+msgstr "Nella selezione multipla, 'Selezione gruppo' e 'Inverti selezione' possono agire anche sulle cartelle."
+
+#: ../ui.py:555
+#, python-format
+msgid "(%d job)"
+msgid_plural "(%d jobs)"
+msgstr[0] "(%d operazione)"
+msgstr[1] "(%d operazioni)"
+
+#: ../ui.py:1544
+msgid "(Selectmode)"
+msgstr "(Modalità selezione)"
+
+#: ../ui.py:1272 ../ui.py:1873
+msgid "<Receiver>"
+msgstr "<Ricevitore>"
+
+#: ../addons/key_actions.py:99
+msgid "?"
+msgstr "?"
+
+#: ../ui.py:2030
+msgid "Accessed:"
+msgstr "Ultimo accesso:"
+
+#: ../ui.py:1513 ../ui.py:1515
+msgid "Activate left-hand file list as multi-select source"
+msgstr "Attiva l'elenco sinistro come origine della selezione multipla"
+
+#: ../ui.py:503 ../ui.py:505
+msgid "Activate left-hand file list as source"
+msgstr "Attiva l'elenco sinistro come origine"
+
+#: ../ui.py:1512 ../ui.py:1514
+msgid "Activate right-hand file list as multi-select source"
+msgstr "Attiva l'elenco destro come origine della selezione multipla"
+
+#: ../ui.py:502 ../ui.py:504
+msgid "Activate right-hand file list as source"
+msgstr "Attiva l'elenco destro come origine"
+
+#: ../ui.py:678
+msgid "Add current folder to bookmarks"
+msgstr "Aggiungi la cartella corrente ai segnalibri"
+
+#: ../ui.py:186
+msgid "Add plugin to Extensions menu"
+msgstr "Aggiungi il plugin al menu Estensioni"
+
+#: ../ui.py:185
+msgid "Add plugin to main menu"
+msgstr "Aggiungi il plugin al menu principale"
+
+#: ../ui.py:674
+msgid "Add selected folder to bookmarks"
+msgstr "Aggiungi la cartella selezionata ai segnalibri"
+
+#: ../ui.py:1619
+#, python-format
+msgid "Add to selection (%s)"
+msgstr "Aggiungi alla selezione (%s)"
+
+#: ../ui.py:154 ../ui.py:155
+msgid "All"
+msgstr "Tutto"
+
+#: ../ui.py:205 ../ui.py:1410
+msgid "All files in the directory with the same name as the selected movie will be copied or moved too."
+msgstr "Copia o sposta anche tutti i file della cartella con lo stesso nome del film selezionato."
+
+#: ../ui.py:205 ../ui.py:1410
+msgid "All movie extensions"
+msgstr "Tutti i file del film"
+
+#: ../addons/key_actions.py:277 ../addons/key_actions.py:298 ../addons/key_actions.py:305 ../addons/key_actions.py:348 ../addons/key_actions.py:353 ../addons/key_actions.py:354
+msgid "B"
+msgstr "B"
+
+#: ../addons/key_actions.py:83
+msgid "Block device"
+msgstr "Dispositivo a blocchi"
+
+#: ../ui.py:210
+msgid "CPU priority for script execution"
+msgstr "Priorità CPU per gli script"
+
+#: ../ui.py:645
+msgid "Calculate file checksums"
+msgstr "Calcola i checksum del file"
+
+#: ../ui.py:212
+msgid "Calculates file checksums."
+msgstr "Tipo di checksum da calcolare per i file."
+
+#: ../ui.py:208
+msgid "Calculates the size of directory contents for 'Info'."
+msgstr "Calcola la dimensione del contenuto delle cartelle per 'Info'."
+
+#: ../addons/unarchiver.py:143 ../addons/unrar.py:52
+#, python-format
+msgid ""
+"Can not run %s: %s.\n"
+"%s may be in a plugin that is not installed."
+msgstr ""
+"Impossibile eseguire %s: %s.\n"
+"%s potrebbe essere in un plugin non installato."
+
+#: ../ui.py:2046
+#, python-format
+msgid "Can't read link contents: %s"
+msgstr "Impossibile leggere il collegamento: %s"
+
+#: ../Console.py:28 ../addons/unarchiver.py:74 ../addons/unarchiver.py:245 ../addons/key_actions.py:252 ../addons/key_actions.py:402 ../addons/key_actions.py:621 ../addons/type_utils.py:369 ../ui.py:218 ../ui.py:1381
+msgid "Cancel"
+msgstr "Annulla"
+
+#: ../Console.py:131
+msgid "Cancel execution?"
+msgstr "Annullare l'esecuzione?"
+
+#: ../addons/type_utils.py:365
+msgid "Case sensitive search"
+msgstr "Ricerca con maiuscole/minuscole"
+
+#: ../ui.py:198
+msgid "Change buttons for list navigation"
+msgstr "Cambia i tasti per scorrere gli elenchi"
+
+#: ../ui.py:648
+msgid "Change execute permissions (755/644)"
+msgstr "Cambia i permessi di esecuzione (755/644)"
+
+#: ../ui.py:103
+msgid "Channel button always changes sides"
+msgstr "I tasti canale cambiano sempre pannello"
+
+#: ../addons/key_actions.py:85
+msgid "Character device"
+msgstr "Dispositivo a caratteri"
+
+#: ../Console.py:83 ../TaskList.py:52
+msgid "Close"
+msgstr "Chiudi"
+
+#: ../ui.py:192
+msgid "Compact directory labels"
+msgstr "Etichette cartelle compatte"
+
+#: ../ui.py:1405
+msgid "Compare case sensitive"
+msgstr "Distingui maiuscole e minuscole"
+
+#: ../ui.py:2036
+msgid "Content size:"
+msgstr "Dimensione contenuto:"
+
+#: ../ui.py:651
+#, python-format
+msgid "Convert subtitles from '%s' to UTF-8"
+msgstr "Converti i sottotitoli da '%s' a UTF-8"
+
+#: ../ui.py:487 ../ui.py:1505
+msgid "Copy"
+msgstr "Copia"
+
+#: ../ui.py:1848
+#, python-format
+msgid "Copy %d element"
+msgid_plural "Copy %d elements"
+msgstr[0] "Copia %d elemento"
+msgstr[1] "Copia %d elementi"
+
+#: ../ui.py:987
+msgid "Copy file"
+msgstr "Copia file"
+
+#: ../ui.py:515 ../ui.py:635
+msgid "Copy file/directory to target directory"
+msgstr "Copia file/cartella nella cartella di destinazione"
+
+#: ../ui.py:1522
+msgid "Copy files/directories to target directory"
+msgstr "Copia file/cartelle nella cartella di destinazione"
+
+#: ../ui.py:991
+msgid "Copy folder"
+msgstr "Copia cartella"
+
+#: ../ui.py:208
+msgid "Count directory content size"
+msgstr "Calcola la dimensione delle cartelle"
+
+#: ../ui.py:507 ../ui.py:1526
+msgid "Counting directory content size while walking (on/off)"
+msgstr "Calcola la dimensione delle cartelle mentre scorri (sì/no)"
+
+#: ../ui.py:510 ../ui.py:637
+msgid "Create directory"
+msgstr "Crea cartella"
+
+#: ../ui.py:1590
+msgid "Create directory in 'Target' panel"
+msgstr "Crea cartella nel pannello di destinazione"
+
+#: ../ui.py:1180
+msgid "Create symlink to file"
+msgstr "Crea un collegamento simbolico al file"
+
+#: ../ui.py:654
+msgid "Create user-named symbolic link"
+msgstr "Crea un collegamento simbolico con nome a scelta"
+
+#: ../ui.py:115 ../ui.py:120
+msgid "Date"
+msgstr "Data"
+
+#: ../ui.py:116 ../ui.py:121
+msgid "Date reverse"
+msgstr "Data (inverso)"
+
+#: ../ui.py:210
+msgid "Default CPU priority (nice) for executed scripts. This can reduce the load so that scripts do not interfere with the rest of the system. (higher values = lower priority)"
+msgstr "Priorità CPU predefinita (nice) degli script. Riduce il carico, così gli script non disturbano il resto del sistema. (valori più alti = priorità più bassa)"
+
+#: ../ui.py:241
+msgid "Default Folder"
+msgstr "Cartella predefinita"
+
+#: ../ui.py:211
+msgid "Default I/O priority (ionice) for executed scripts. This can reduce the load so that scripts do not interfere with the rest of the system. (higher values = lower priority)"
+msgstr "Priorità I/O predefinita (ionice) degli script. Riduce il carico, così gli script non disturbano il resto del sistema. (valori più alti = priorità più bassa)"
+
+#: ../ui.py:203
+msgid "Default directory sorting"
+msgstr "Ordinamento predefinito delle cartelle"
+
+#: ../ui.py:201
+msgid "Default file sorting left"
+msgstr "Ordinamento predefinito file a sinistra"
+
+#: ../ui.py:202
+msgid "Default file sorting right"
+msgstr "Ordinamento predefinito file a destra"
+
+#: ../ui.py:204
+msgid "Default folder"
+msgstr "Cartella predefinita"
+
+#: ../ui.py:203
+msgid "Default sorting method for directories in both panels (to apply the changes FileCommander must be restarted)."
+msgstr "Ordinamento predefinito delle cartelle in entrambi i pannelli (per applicare la modifica riavvia FileCommander)."
+
+#: ../ui.py:201
+msgid "Default sorting method for files in left panel."
+msgstr "Ordinamento predefinito dei file nel pannello sinistro."
+
+#: ../ui.py:202
+msgid "Default sorting method for files in right panel."
+msgstr "Ordinamento predefinito dei file nel pannello destro."
+
+#: ../addons/type_utils.py:128 ../ui.py:485 ../ui.py:1503
+msgid "Delete"
+msgstr "Elimina"
+
+#: ../ui.py:1778
+#, python-format
+msgid "Delete %d element"
+msgid_plural "Delete %d elements"
+msgstr[0] "Elimina %d elemento"
+msgstr[1] "Elimina %d elementi"
+
+#: ../addons/type_utils.py:117
+msgid "Delete current line"
+msgstr "Elimina la riga corrente"
+
+#: ../ui.py:1018
+msgid "Delete file"
+msgstr "Elimina file"
+
+#: ../ui.py:513 ../ui.py:638
+msgid "Delete file or directory (and all its contents)"
+msgstr "Elimina file o cartella (con tutto il contenuto)"
+
+#: ../ui.py:1020
+msgid "Delete folder"
+msgstr "Elimina cartella"
+
+#: ../ui.py:1520
+msgid "Delete the selected files or directories"
+msgstr "Elimina i file o le cartelle selezionati"
+
+#: ../ui.py:1589
+msgid "Deselect All"
+msgstr "Deseleziona tutto"
+
+#: ../ui.py:1528
+msgid "Deselect group"
+msgstr "Deseleziona gruppo"
+
+#: ../ui.py:1587
+msgid "Deselect group..."
+msgstr "Deseleziona gruppo..."
+
+#: ../ui.py:200 ../ui.py:1408
+msgid "Directories to group selections"
+msgstr "Includi le cartelle nelle selezioni di gruppo"
+
+#: ../addons/key_actions.py:84
+msgid "Directory"
+msgstr "Cartella"
+
+#: ../ui.py:1231 ../ui.py:1744
+msgid ""
+"Directory cannot be created here on\n"
+"<List of Storage Devices> or <Receiver>.\n"
+"Move selector one line below or change directory."
+msgstr ""
+"Impossibile creare la cartella in\n"
+"<Elenco dispositivi di archiviazione> o <Ricevitore>.\n"
+"Sposta il selettore una riga sotto o cambia cartella."
+
+#: ../ui.py:191 ../ui.py:1407
+msgid "Display filenames in header. It is useful for filenames that are too long."
+msgstr "Mostra il nome del file nell'intestazione. Utile per i nomi troppo lunghi."
+
+#: ../addons/key_actions.py:253
+msgid "Do you want change rights?\n"
+msgstr "Vuoi cambiare i permessi?\n"
+
+#: ../addons/key_actions.py:409
+msgid "Do you want to view or run the script?\n"
+msgstr "Vuoi visualizzare o eseguire lo script?\n"
+
+#: ../addons/type_utils.py:127
+msgid "Edit"
+msgstr "Modifica"
+
+#: ../addons/type_utils.py:113 ../addons/type_utils.py:114
+msgid "Edit current line"
+msgstr "Modifica la riga corrente"
+
+#: ../addons/type_utils.py:243
+msgid "Edit line "
+msgstr "Modifica riga "
+
+#: ../ui.py:653
+msgid "Edit new file"
+msgstr "Crea e modifica un nuovo file"
+
+#: ../ui.py:197
+msgid "Edit position is the line end"
+msgstr "Cursore a fine riga nella modifica"
+
+#: ../ui.py:518 ../ui.py:519 ../ui.py:640
+msgid "Enter multi-file selection mode"
+msgstr "Entra nella selezione multipla"
+
+#: ../ui.py:852
+msgid "Error"
+msgstr "Errore"
+
+#: ../ui.py:1243 ../ui.py:1756
+#, python-format
+msgid ""
+"Error creating directory %s:\n"
+"%s"
+msgstr ""
+"Errore nella creazione della cartella %s:\n"
+"%s"
+
+#: ../ui.py:1221
+#, python-format
+msgid ""
+"Error creating file %s:\n"
+"%s"
+msgstr ""
+"Errore nella creazione del file %s:\n"
+"%s"
+
+#: ../ui.py:1161
+#, python-format
+msgid ""
+"Error linking %s to %s:\n"
+"%s"
+msgstr ""
+"Errore nel collegamento di %s a %s:\n"
+"%s"
+
+#: ../ui.py:1119
+#, python-format
+msgid ""
+"Error renaming %s to %s:\n"
+"%s"
+msgstr ""
+"Errore nel rinominare %s in %s:\n"
+"%s"
+
+#: ../addons/type_utils.py:246
+msgid "Error..."
+msgstr "Errore..."
+
+#: ../Console.py:89 ../Console.py:90
+msgid "Execution finished!!"
+msgstr "Esecuzione terminata!!"
+
+#: ../Console.py:68 ../Console.py:69
+msgid "Execution progress:"
+msgstr "Esecuzione in corso:"
+
+#: ../addons/type_utils.py:126
+msgid "Exit"
+msgstr "Esci"
+
+#: ../addons/type_utils.py:115 ../addons/type_utils.py:116
+msgid "Exit editor and write changes (if any)"
+msgstr "Esci dall'editor e salva le eventuali modifiche"
+
+#: ../addons/type_utils.py:57
+msgid "Exit movie player?"
+msgstr "Uscire dal lettore film?"
+
+#: ../addons/type_utils.py:420
+msgid "Exit picture viewer"
+msgstr "Esci dal visualizzatore di immagini"
+
+#: ../addons/key_actions.py:86
+msgid "FIFO"
+msgstr "FIFO"
+
+#: ../plugin.py:14 ../addons/type_utils.py:177
+msgid "File Commander"
+msgstr "File Commander"
+
+#: ../addons/type_utils.py:104
+msgid "File Commander - Addon File-Viewer"
+msgstr "File Commander - Visualizzatore di file"
+
+#: ../addons/type_utils.py:382
+msgid "File Commander - Addon File-Viewer Settings"
+msgstr "File Commander - Impostazioni del visualizzatore di file"
+
+#: ../addons/type_utils.py:42
+msgid "File Commander - Addon Mediaplayer"
+msgstr "File Commander - Lettore multimediale"
+
+#: ../addons/key_actions.py:68
+msgid "File Commander - Addon Movieplayer"
+msgstr "File Commander - Lettore film"
+
+#: ../ui.py:880
+msgid "File Commander - all Task's completed!"
+msgstr "File Commander - tutte le operazioni sono completate!"
+
+#: ../addons/unarchiver.py:20
+msgid "File Commander - generalised archive handler"
+msgstr "File Commander - Gestione archivi"
+
+#: ../addons/gz.py:16
+msgid "File Commander - gzip Addon"
+msgstr "File Commander - Archivi gzip"
+
+#: ../addons/ipk.py:24
+msgid "File Commander - ipk Addon"
+msgstr "File Commander - Pacchetti ipk"
+
+#: ../addons/tar.py:11
+msgid "File Commander - tar Addon"
+msgstr "File Commander - Archivi tar"
+
+#: ../addons/unrar.py:15
+msgid "File Commander - unrar Addon"
+msgstr "File Commander - Archivi rar"
+
+#: ../addons/unzip.py:16
+msgid "File Commander - unzip Addon"
+msgstr "File Commander - Archivi zip"
+
+#: ../ui.py:1206
+msgid ""
+"File cannot be created on\n"
+"<List of Storage Devices> or <Receiver>.\n"
+"Change directory, please."
+msgstr ""
+"Impossibile creare il file in\n"
+"<Elenco dispositivi di archiviazione> o <Ricevitore>.\n"
+"Cambia cartella."
+
+#: ../ui.py:212
+msgid "File checksums/hashes"
+msgstr "Checksum/hash dei file"
+
+#: ../addons/key_actions.py:697 ../addons/key_actions.py:798
+#, python-format
+msgid "File not found: %s"
+msgstr "File non trovato: %s"
+
+#: ../FileTransfer.py:96
+msgid "File transfer was cancelled by user"
+msgstr "Il trasferimento del file è stato annullato dall'utente"
+
+#: ../Console.py:181
+#, python-format
+msgid "File write error: '%s'"
+msgstr "Errore di scrittura del file: '%s'"
+
+#: ../ui.py:517 ../ui.py:639 ../ui.py:1524 ../ui.py:1977
+msgid "File/Directory Status Information"
+msgstr "Informazioni su file/cartella"
+
+#: ../ui.py:191 ../ui.py:1407
+msgid "Filenames in header"
+msgstr "Nome del file nell'intestazione"
+
+#: ../ui.py:206
+msgid "Filter extension for 'My Extension' setting of 'Filter extension'. Use the extension name without a '.'."
+msgstr "Estensione da usare quando 'Filtra per estensione' è impostato su 'La mia estensione'. Scrivi l'estensione senza il punto."
+
+#: ../ui.py:207
+msgid "Filter extension, (*) appears in title"
+msgstr "Filtra per estensione, (*) appare nel titolo"
+
+#: ../ui.py:207
+msgid "Filter visible file classes by extension."
+msgstr "Mostra solo i file con le estensioni scelte."
+
+#: ../addons/key_actions.py:277
+msgid "GB"
+msgstr "GB"
+
+#: ../ui.py:660
+msgid "Go to bookmarked folder"
+msgstr "Vai a una cartella dei segnalibri"
+
+#: ../ui.py:656
+msgid "Go to default directory"
+msgstr "Vai alla cartella predefinita"
+
+#: ../addons/type_utils.py:120
+msgid "Go to end of file"
+msgstr "Vai alla fine del file"
+
+#: ../ui.py:655
+msgid "Go to parent directory"
+msgstr "Vai alla cartella superiore"
+
+#: ../addons/type_utils.py:119
+msgid "Go to start of file"
+msgstr "Vai all'inizio del file"
+
+#: ../ui.py:2025
+msgid "Group:"
+msgstr "Gruppo:"
+
+#: ../ui.py:211
+msgid "I/O priority for script execution"
+msgstr "Priorità I/O per gli script"
+
+#: ../ui.py:197
+msgid "If editing a file, you can set the cursor start position at end or begin of the line."
+msgstr "Quando modifichi un file, il cursore può partire dalla fine o dall'inizio della riga."
+
+#: ../ui.py:199 ../ui.py:1409
+msgid "In multi-selection mode moves cursor to next item after marking."
+msgstr "Nella selezione multipla, dopo aver segnato un elemento passa al successivo."
+
+#: ../ui.py:2033
+msgid "Inode:"
+msgstr "Inode:"
+
+#: ../addons/type_utils.py:129
+msgid "Insert"
+msgstr "Inserisci"
+
+#: ../addons/type_utils.py:118
+msgid "Insert line before current line"
+msgstr "Inserisci una riga prima di quella corrente"
+
+#: ../addons/ipk.py:37
+msgid "Install"
+msgstr "Installa"
+
+#: ../addons/key_actions.py:550
+#, python-format
+msgid "Install '%s' and enable this operation"
+msgstr "Installa '%s' e attiva questa funzione"
+
+#: ../addons/ipk.py:59
+msgid "Installing Plugin ..."
+msgstr "Installazione del plugin..."
+
+#: ../ui.py:1591
+msgid "Invert Selection"
+msgstr "Inverti selezione"
+
+#: ../ui.py:1506 ../ui.py:1523
+msgid "Invert selection"
+msgstr "Inverti selezione"
+
+#: ../addons/key_actions.py:606
+msgid "It is not possible to calculate hashes on <List of Storage Devices>"
+msgstr "Non è possibile calcolare gli hash di <Elenco dispositivi di archiviazione>"
+
+#: ../addons/key_actions.py:247
+msgid "It is not possible to change the file mode of <List of Storage Devices>"
+msgstr "Non è possibile cambiare i permessi di <Elenco dispositivi di archiviazione>"
+
+#: ../ui.py:1995
+msgid "It is not possible to get the file status of <List of Storage Devices>"
+msgstr "Non è possibile leggere le informazioni di <Elenco dispositivi di archiviazione>"
+
+#: ../addons/key_actions.py:501
+#, python-format
+msgid "It is not possible to run '%s' on <List of Storage Devices>"
+msgstr "Non è possibile eseguire '%s' su <Elenco dispositivi di archiviazione>"
+
+#: ../ui.py:1083
+msgid "It's not possible to rename the filesystem root."
+msgstr "Non è possibile rinominare la cartella principale del sistema."
+
+#: ../addons/key_actions.py:277
+msgid "KB"
+msgstr "KB"
+
+#: ../ui.py:500
+msgid "Leave File Commander"
+msgstr "Esci da File Commander"
+
+#: ../ui.py:1511 ../ui.py:1531 ../ui.py:1532
+msgid "Leave multi-select mode"
+msgstr "Esci dalla selezione multipla"
+
+#: ../ui.py:2042
+msgid "Link target:"
+msgstr "Destinazione:"
+
+#: ../ui.py:2032
+msgid "Links:"
+msgstr "Collegamenti:"
+
+#: ../FileList.py:460 ../FileList.py:464
+msgid "List of Storage Devices"
+msgstr "Elenco dispositivi di archiviazione"
+
+#: ../FileList.py:191
+msgid "List of storage devices"
+msgstr "Elenco dispositivi di archiviazione"
+
+#: ../Console.py:178
+msgid "Load"
+msgstr "Carica"
+
+#: ../addons/key_actions.py:277
+msgid "MB"
+msgstr "MB"
+
+#: ../ui.py:186
+msgid "Make FileCommander accessible from the Extensions menu."
+msgstr "Rendi FileCommander accessibile dal menu Estensioni."
+
+#: ../ui.py:185
+msgid "Make FileCommander accessible from the main menu."
+msgstr "Rendi FileCommander accessibile dal menu principale."
+
+#: ../addons/type_utils.py:121
+msgid "Menu..."
+msgstr "Menu..."
+
+#: ../ui.py:2031
+msgid "Metadata changed:"
+msgstr "Metadati modificati:"
+
+#: ../addons/key_actions.py:300
+#, python-format
+msgid "Mode %s (%04o)"
+msgstr "Permessi %s (%04o)"
+
+#: ../ui.py:2029
+msgid "Modified:"
+msgstr "Modificato:"
+
+#: ../ui.py:486 ../ui.py:1504
+msgid "Move"
+msgstr "Sposta"
+
+#: ../ui.py:1813
+#, python-format
+msgid "Move %d element"
+msgid_plural "Move %d elements"
+msgstr[0] "Sposta %d elemento"
+msgstr[1] "Sposta %d elementi"
+
+#: ../ui.py:521 ../ui.py:1517
+msgid "Move down list"
+msgstr "Scorri l'elenco in basso"
+
+#: ../ui.py:1049
+msgid "Move file"
+msgstr "Sposta file"
+
+#: ../ui.py:514 ../ui.py:636
+msgid "Move file/directory to target directory"
+msgstr "Sposta file/cartella nella cartella di destinazione"
+
+#: ../ui.py:1521
+msgid "Move files/directories to target directory"
+msgstr "Sposta file/cartelle nella cartella di destinazione"
+
+#: ../ui.py:1053
+msgid "Move folder"
+msgstr "Sposta cartella"
+
+#: ../ui.py:199 ../ui.py:1409
+msgid "Move selector to next item"
+msgstr "Passa all'elemento successivo"
+
+#: ../ui.py:1529
+msgid "Move selector to next item (on/off)"
+msgstr "Passa all'elemento successivo (sì/no)"
+
+#: ../ui.py:520 ../ui.py:1516
+msgid "Move up list"
+msgstr "Scorri l'elenco in alto"
+
+#: ../ui.py:102
+msgid "Movie"
+msgstr "Film"
+
+#: ../ui.py:1426
+msgid "MultiSelection Settings"
+msgstr "Impostazioni selezione multipla"
+
+#: ../ui.py:102
+msgid "Music"
+msgstr "Musica"
+
+#: ../ui.py:102
+msgid "My Extension"
+msgstr "La mia estensione"
+
+#: ../ui.py:206
+msgid "My extension"
+msgstr "La mia estensione"
+
+#: ../ui.py:113 ../ui.py:118
+msgid "Name"
+msgstr "Nome"
+
+#: ../ui.py:114 ../ui.py:119
+msgid "Name reverse"
+msgstr "Nome (inverso)"
+
+#: ../ui.py:1233 ../ui.py:1746
+msgid "New folder"
+msgstr "Nuova cartella"
+
+#: ../addons/key_actions.py:739 ../ui.py:103 ../ui.py:154 ../ui.py:155
+msgid "No"
+msgstr "No"
+
+#: ../addons/unarchiver.py:152
+msgid "No files found."
+msgstr "Nessun file trovato."
+
+#: ../addons/key_actions.py:597
+msgid "No hash calculations configured"
+msgstr "Nessun calcolo hash impostato"
+
+#: ../addons/key_actions.py:763
+#, python-format
+msgid "No viewer installed for this file type: %s"
+msgstr "Nessun visualizzatore installato per questo tipo di file: %s"
+
+#: ../addons/key_actions.py:601
+#, python-format
+msgid "None of the hash programs for the hashes %s are available"
+msgstr "Nessun programma disponibile per calcolare gli hash %s"
+
+#: ../addons/key_actions.py:255
+msgid "Not allowed with folders"
+msgstr "Non consentito per le cartelle"
+
+#: ../ui.py:199 ../ui.py:1409
+msgid "Note - for switching this option in multi-selection mode you can use key '6' too."
+msgstr "Nota - nella selezione multipla puoi cambiare questa opzione anche con il tasto '6'."
+
+#: ../ui.py:208
+msgid "Note - independently of setting this item, there in list you can turn on/turn off counting and displaying directory content size with key '1'."
+msgstr "Nota - indipendentemente da questa opzione, nell'elenco puoi attivare o disattivare il calcolo della dimensione delle cartelle con il tasto '1'."
+
+#: ../ui.py:195
+msgid "Number of lines in script messages"
+msgstr "Numero di righe nei messaggi degli script"
+
+#: ../addons/unarchiver.py:75 ../addons/unarchiver.py:246 ../addons/type_utils.py:370 ../ui.py:219 ../ui.py:1382
+msgid "OK"
+msgstr "OK"
+
+#: ../ui.py:2034
+msgid "On device:"
+msgstr "Dispositivo:"
+
+#: ../ui.py:1509
+msgid "Open actions menu"
+msgstr "Apri il menu delle azioni"
+
+#: ../ui.py:501
+msgid "Open settings/actions menu"
+msgstr "Apri il menu impostazioni/azioni"
+
+#: ../plugin.py:41
+msgid "Open with File Commander"
+msgstr "Apri con File Commander"
+
+#: ../ui.py:214
+msgid "Original subtitles codepage"
+msgstr "Codifica originale dei sottotitoli"
+
+#: ../ui.py:214
+msgid "Original subtitles codepage for conversion to UTF-8."
+msgstr "Codifica originale dei sottotitoli per la conversione in UTF-8."
+
+#: ../addons/type_utils.py:243
+msgid "Original:"
+msgstr "Originale:"
+
+#: ../ui.py:2024
+msgid "Owner:"
+msgstr "Proprietario:"
+
+#: ../ui.py:523 ../ui.py:1519
+msgid "Page down list"
+msgstr "Pagina successiva"
+
+#: ../ui.py:522 ../ui.py:1518
+msgid "Page up list"
+msgstr "Pagina precedente"
+
+#: ../FileList.py:464
+msgid "Parent Directory"
+msgstr "Cartella superiore"
+
+#: ../FileList.py:195
+msgid "Parent directory"
+msgstr "Cartella superiore"
+
+#: ../Console.py:155
+msgid "Path to save not exist: '/tmp/'"
+msgstr "Il percorso di salvataggio non esiste: '/tmp/'"
+
+#: ../ui.py:2026
+msgid "Permissions:"
+msgstr "Permessi:"
+
+#: ../ui.py:102
+msgid "Pictures"
+msgstr "Immagini"
+
+#: ../addons/key_actions.py:621
+msgid "Play folder"
+msgstr "Riproduci cartella"
+
+#: ../addons/key_actions.py:621
+msgid "Play title"
+msgstr "Riproduci titolo"
+
+#: ../ui.py:499
+msgid "Play/view/edit/install/extract/run file or enter directory"
+msgstr "Riproduci/visualizza/modifica/installa/estrai/esegui il file o entra nella cartella"
+
+#: ../ui.py:1233 ../ui.py:1746
+msgid "Please enter name of the new directory"
+msgstr "Inserisci il nome della nuova cartella"
+
+#: ../ui.py:1142
+msgid "Please enter name of the new symlink"
+msgstr "Inserisci il nome del nuovo collegamento simbolico"
+
+#: ../addons/unrar.py:63
+msgid "Please enter password"
+msgstr "Inserisci la password"
+
+#: ../ui.py:1087
+msgid "Please enter the new directory name"
+msgstr "Inserisci il nuovo nome della cartella"
+
+#: ../ui.py:1085
+msgid "Please enter the new file name"
+msgstr "Inserisci il nuovo nome del file"
+
+#: ../addons/type_utils.py:430
+msgid "Please wait, Loading image."
+msgstr "Attendi, caricamento immagine."
+
+#: ../ui.py:1402
+msgid "Pre-fill first 'n' filename chars to virtual keyboard"
+msgstr "Precompila la tastiera con i primi 'n' caratteri del nome"
+
+#: ../ui.py:1404
+msgid "Pre-fill last 'n' filename chars to virtual keyboard"
+msgstr "Precompila la tastiera con gli ultimi 'n' caratteri del nome"
+
+#: ../ui.py:204
+msgid "Press 'OK' and select from list or bookmarks directory for 'Go to default directory'. Eventually you can manage plugin's bookmarks here too."
+msgstr "Premi 'OK' e scegli dall'elenco o dai segnalibri la cartella per 'Vai alla cartella predefinita'. Qui puoi anche gestire i segnalibri del plugin."
+
+#: ../addons/key_actions.py:571
+#, python-format
+msgid ""
+"Program '%s' is installed.\n"
+"The package containing this program isn't known, so it can't be uninstalled."
+msgstr ""
+"Il programma '%s' è installato.\n"
+"Il pacchetto che lo contiene non è noto, quindi non può essere disinstallato."
+
+#: ../addons/key_actions.py:568
+#, python-format
+msgid ""
+"Program '%s' needs to be installed to run the '%s' action.\n"
+"Uninstall the '%s' package to uninstall the program?"
+msgstr ""
+"Il programma '%s' serve per eseguire la funzione '%s'.\n"
+"Disinstallare il pacchetto '%s' per rimuovere il programma?"
+
+#: ../addons/key_actions.py:493
+#, python-format
+msgid ""
+"Program '%s' needs to be installed to run this action.\n"
+"Install the '%s' package to install the program?"
+msgstr ""
+"Per questa funzione serve il programma '%s'.\n"
+"Installare il pacchetto '%s'?"
+
+#: ../addons/key_actions.py:495
+#, python-format
+msgid ""
+"Program '%s' not installed.\n"
+"The package containing this program isn't known."
+msgstr ""
+"Il programma '%s' non è installato.\n"
+"Il pacchetto che lo contiene non è noto."
+
+#: ../ui.py:102
+msgid "Records"
+msgstr "Registrazioni"
+
+#: ../ui.py:506 ../ui.py:641 ../ui.py:1525
+msgid "Refresh screen"
+msgstr "Aggiorna schermata"
+
+#: ../addons/key_actions.py:82
+msgid "Regular file"
+msgstr "File normale"
+
+#: ../ui.py:678
+msgid "Remove current folder from bookmarks"
+msgstr "Rimuovi la cartella corrente dai segnalibri"
+
+#: ../ui.py:1621
+#, python-format
+msgid "Remove from selection (%s)"
+msgstr "Rimuovi dalla selezione (%s)"
+
+#: ../ui.py:674
+msgid "Remove selected folder from bookmarks"
+msgstr "Rimuovi la cartella selezionata dai segnalibri"
+
+#: ../ui.py:488
+msgid "Rename"
+msgstr "Rinomina"
+
+#: ../ui.py:508 ../ui.py:516 ../ui.py:630
+msgid "Rename file/directory"
+msgstr "Rinomina file/cartella"
+
+#: ../ui.py:493 ../ui.py:495
+msgid "Reverse left file sorting"
+msgstr "Inverti l'ordine dei file a sinistra"
+
+#: ../ui.py:492 ../ui.py:496
+msgid "Reverse right file sorting"
+msgstr "Inverti l'ordine dei file a destra"
+
+#: ../addons/key_actions.py:547
+#, python-format
+msgid "Run '%s' command"
+msgstr "Esegui il comando '%s'"
+
+#: ../addons/key_actions.py:157 ../addons/key_actions.py:160 ../addons/key_actions.py:174 ../addons/key_actions.py:402 ../addons/key_actions.py:461 ../TaskList.py:76 ../ui.py:563 ../ui.py:876
+msgid "Run script"
+msgstr "Esegui script"
+
+#: ../addons/key_actions.py:402
+msgid "Run script in background"
+msgstr "Esegui script in background"
+
+#: ../addons/key_actions.py:406
+msgid "Run script with optional parameter"
+msgstr "Esegui script con parametro opzionale"
+
+#: ../addons/key_actions.py:407
+msgid "Run script with optional parameter in background"
+msgstr "Esegui script con parametro opzionale in background"
+
+#: ../Console.py:84
+msgid "Save"
+msgstr "Salva"
+
+#: ../ui.py:189
+msgid "Save cursor position"
+msgstr "Salva la posizione del cursore"
+
+#: ../ui.py:189
+msgid "Save cursor position in active panel."
+msgstr "Salva la posizione del cursore nel pannello attivo."
+
+#: ../ui.py:187
+msgid "Save left folder on exit"
+msgstr "Ricorda la cartella sinistra all'uscita"
+
+#: ../ui.py:188
+msgid "Save right folder on exit"
+msgstr "Ricorda la cartella destra all'uscita"
+
+#: ../Console.py:142
+#, python-format
+msgid ""
+"Save the commands and the output to a file?\n"
+"('%s')"
+msgstr ""
+"Salvare i comandi e l'output in un file?\n"
+"('%s')"
+
+#: ../ui.py:187
+msgid "Save the left directory list location on exit."
+msgstr "All'uscita ricorda la cartella aperta nel pannello sinistro."
+
+#: ../ui.py:188
+msgid "Save the right folder list location on exit."
+msgstr "All'uscita ricorda la cartella aperta nel pannello destro."
+
+#: ../addons/key_actions.py:415
+#, python-format
+msgid "Script '%s' must have read permission to be able to run it"
+msgstr "Per essere eseguito, lo script '%s' deve avere il permesso di lettura"
+
+#: ../ui.py:1399
+msgid "Search in group selection by"
+msgstr "Nella selezione di gruppo cerca per"
+
+#: ../addons/type_utils.py:154
+msgid "Search text"
+msgstr "Cerca testo"
+
+#: ../addons/type_utils.py:340
+#, python-format
+msgid "Search text (%s):"
+msgstr "Testo da cercare (%s):"
+
+#: ../addons/type_utils.py:154
+#, python-format
+msgid "Search text in file (%s)."
+msgstr "Cerca testo nel file (%s)."
+
+#: ../ui.py:1510
+msgid "Select (source list) or enter directory (target list)"
+msgstr "Seleziona (elenco di origine) o entra nella cartella (elenco di destinazione)"
+
+#: ../ui.py:1588
+msgid "Select All"
+msgstr "Seleziona tutto"
+
+#: ../ui.py:733
+msgid "Select a path"
+msgstr "Seleziona un percorso"
+
+#: ../addons/type_utils.py:158
+msgid "Select action:"
+msgstr "Seleziona azione:"
+
+#: ../ui.py:1527
+msgid "Select group"
+msgstr "Seleziona gruppo"
+
+#: ../ui.py:1586
+msgid "Select group..."
+msgstr "Seleziona gruppo..."
+
+#: ../ui.py:681 ../ui.py:1594
+msgid "Select operation:"
+msgstr "Seleziona operazione:"
+
+#: ../ui.py:178
+msgid "Select your personal settings:"
+msgstr "Seleziona le tue impostazioni personali:"
+
+#: ../addons/key_actions.py:252
+msgid "Set archive mode (644)"
+msgstr "Imposta come file normale (644)"
+
+#: ../addons/key_actions.py:252
+msgid "Set executable mode (755)"
+msgstr "Imposta come eseguibile (755)"
+
+#: ../ui.py:195
+msgid "Set for 'stout' and 'sterr' the number of lines in script info or script error messages."
+msgstr "Numero di righe di 'stdout' e 'stderr' da mostrare nei messaggi degli script."
+
+#: ../ui.py:1405
+msgid "Sets whether to distinguish between uper case and lower case for searching."
+msgstr "Scegli se la ricerca distingue maiuscole e minuscole."
+
+#: ../ui.py:231
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: ../addons/type_utils.py:156 ../ui.py:659 ../ui.py:1592
+msgid "Settings..."
+msgstr "Impostazioni..."
+
+#: ../addons/key_actions.py:746
+#, python-format
+msgid ""
+"Show '%s' as picture%s?\n"
+"The current service must be interrupted!"
+msgstr ""
+"Mostrare '%s' come immagine%s?\n"
+"Il canale attuale verrà interrotto!"
+
+#: ../ui.py:192
+msgid "Show '..' and the receiver name instead of 'Parent directory' and 'List of storage devices'."
+msgstr "Mostra '..' e il nome del ricevitore al posto di 'Cartella superiore' ed 'Elenco dispositivi di archiviazione'."
+
+#: ../ui.py:194
+msgid "Show Script completed message"
+msgstr "Avvisa quando uno script è terminato"
+
+#: ../ui.py:193
+msgid "Show Task's completed message"
+msgstr "Avvisa quando le operazioni sono completate"
+
+#: ../addons/key_actions.py:740
+msgid "Show as Picture (press any key to close)"
+msgstr "Mostra come immagine (premere un tasto qualsiasi per chiudere)"
+
+#: ../addons/key_actions.py:744
+#, python-format
+msgid "Show as Picture and save as file ('%s')"
+msgstr "Mostra come immagine e salva in un file ('%s')"
+
+#: ../addons/ipk.py:36
+msgid "Show contents of ipk file"
+msgstr "Mostra il contenuto del file ipk"
+
+#: ../addons/unrar.py:30
+msgid "Show contents of rar file"
+msgstr "Mostra il contenuto del file rar"
+
+#: ../addons/tar.py:21
+msgid "Show contents of tar or compressed tar file"
+msgstr "Mostra il contenuto del file tar o tar compresso"
+
+#: ../addons/unzip.py:26
+msgid "Show contents of zip file"
+msgstr "Mostra il contenuto del file zip"
+
+#: ../ui.py:190
+msgid "Show directories first"
+msgstr "Mostra prima le cartelle"
+
+#: ../ui.py:190
+msgid "Show directories on first or last positions in panel (to apply the changes FileCommander must be restarted)."
+msgstr "Mostra le cartelle all'inizio o alla fine del pannello (per applicare la modifica riavvia FileCommander)."
+
+#: ../addons/type_utils.py:424
+msgid "Show image information"
+msgstr "Mostra le informazioni sull'immagine"
+
+#: ../ui.py:193
+msgid "Show message if FileCommander is not running and all Task's are completed."
+msgstr "Mostra un messaggio quando tutte le operazioni sono completate e FileCommander non è aperto."
+
+#: ../ui.py:194
+msgid "Show message if a background script ends successfully. Has 'stout', then this is displayed as additional info."
+msgstr "Mostra un messaggio quando uno script in background termina correttamente, con il suo eventuale output."
+
+#: ../addons/type_utils.py:422
+msgid "Show next picture"
+msgstr "Mostra l'immagine successiva"
+
+#: ../addons/type_utils.py:421
+msgid "Show previous picture"
+msgstr "Mostra l'immagine precedente"
+
+#: ../ui.py:511 ../ui.py:642 ../ui.py:1530
+msgid "Show task list"
+msgstr "Mostra elenco operazioni"
+
+#: ../ui.py:196
+msgid "Show unknown extension as text"
+msgstr "Apri come testo le estensioni sconosciute"
+
+#: ../ui.py:196
+msgid "Show unknown file extensions with 'Addon File-Viewer'."
+msgstr "Apri i file con estensione sconosciuta con il visualizzatore di testo."
+
+#: ../ui.py:122
+msgid "Size"
+msgstr "Dimensione"
+
+#: ../ui.py:123
+msgid "Size reverse"
+msgstr "Dimensione (inverso)"
+
+#: ../ui.py:2028
+msgid "Size:"
+msgstr "Dimensione:"
+
+#: ../addons/key_actions.py:80
+msgid "Socket"
+msgstr "Socket"
+
+#: ../ui.py:524
+msgid "Sorting left files by name, date or size"
+msgstr "Ordina i file a sinistra per nome, data o dimensione"
+
+#: ../ui.py:527
+msgid "Sorting right files by name, date or size"
+msgstr "Ordina i file a destra per nome, data o dimensione"
+
+#: ../addons/type_utils.py:423
+msgid "Start/stop slide show"
+msgstr "Avvia/arresta la presentazione"
+
+#: ../ui.py:730
+msgid "Storage devices"
+msgstr "Dispositivi di archiviazione"
+
+#: ../ui.py:209
+msgid "Swap buttons for reverse file sorting"
+msgstr "Scambia i tasti per invertire l'ordine dei file"
+
+#: ../ui.py:198
+msgid "Swap buttons right/left with channel +/- or the channel button changed always the side."
+msgstr "Scambia i tasti destra/sinistra con canale +/-, oppure usa i tasti canale sempre per cambiare pannello."
+
+#: ../addons/key_actions.py:81
+msgid "Symbolic link"
+msgstr "Collegamento simbolico"
+
+#: ../ui.py:1182
+msgid "Symlink to "
+msgstr "Collegamento simbolico a "
+
+#: ../addons/key_actions.py:281
+msgid "TB"
+msgstr "TB"
+
+#: ../TaskList.py:88
+msgid "Task list"
+msgstr "Elenco operazioni"
+
+#: ../addons/type_utils.py:337
+msgid "Text not found."
+msgstr "Testo non trovato."
+
+#: ../addons/type_utils.py:365
+msgid "Text searching as case sensitive or case insensitive."
+msgstr "Scegli se la ricerca del testo distingue maiuscole e minuscole."
+
+#: ../addons/type_utils.py:460
+msgid "The Image Viewer component of the File Commander requires the PicturePlayer extension. Install PicturePlayer to enable this operation."
+msgstr "Il visualizzatore di immagini di File Commander richiede l'estensione PicturePlayer. Installala per attivare questa funzione."
+
+#: ../addons/type_utils.py:174
+msgid "The authors are NOT RESPONSIBLE"
+msgstr "Gli autori NON SONO RESPONSABILI"
+
+#: ../addons/key_actions.py:804
+msgid ""
+"The function has been interrupted.\n"
+"Don't press any key until the picture from mvi-file is displayed!"
+msgstr ""
+"La funzione è stata interrotta.\n"
+"Non premere alcun tasto finché l'immagine del file mvi non viene mostrata!"
+
+#: ../addons/key_actions.py:610
+msgid "The hash of a directory can't be calculated."
+msgstr "Non è possibile calcolare l'hash di una cartella."
+
+#: ../addons/type_utils.py:245
+msgid "This line is not editable!"
+msgstr "Questa riga non è modificabile!"
+
+#: ../ui.py:213
+msgid "Time between slides in image viewer slideshow."
+msgstr "Tempo tra un'immagine e l'altra nella presentazione."
+
+#: ../ui.py:213
+msgid "Time for Slideshow"
+msgstr "Intervallo della presentazione"
+
+#: ../addons/type_utils.py:123
+msgid "To next found text"
+msgstr "Al testo trovato successivo"
+
+#: ../addons/type_utils.py:122
+msgid "To previous found text"
+msgstr "Al testo trovato precedente"
+
+#: ../ui.py:1208
+msgid "Type the name for the new file"
+msgstr "Scrivi il nome del nuovo file"
+
+#: ../ui.py:2023
+msgid "Type:"
+msgstr "Tipo:"
+
+#: ../addons/key_actions.py:592
+#, python-format
+msgid "Uninstall '%s' package and disable '%s'"
+msgstr "Disinstalla il pacchetto '%s' e disattiva '%s'"
+
+#: ../addons/key_actions.py:87
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+#: ../addons/key_actions.py:133
+#, python-format
+msgid "Unknown group: %d"
+msgstr "Gruppo sconosciuto: %d"
+
+#: ../addons/key_actions.py:125
+#, python-format
+msgid "Unknown user: %d"
+msgstr "Utente sconosciuto: %d"
+
+#: ../addons/unrar.py:32 ../addons/unrar.py:33 ../addons/unzip.py:28 ../addons/unzip.py:29 ../addons/tar.py:23 ../addons/tar.py:24 ../addons/gz.py:27 ../addons/gz.py:28
+#, python-format
+msgid "Unpack to %s"
+msgstr "Estrai in %s"
+
+#: ../addons/unrar.py:31 ../addons/unzip.py:27 ../addons/tar.py:22 ../addons/gz.py:26
+msgid "Unpack to current folder"
+msgstr "Estrai nella cartella corrente"
+
+#: ../ui.py:209
+msgid "Useful if remote controller having 'pause' button left to 'stop' (to apply the changes FileCommander must be restarted)."
+msgstr "Utile se sul telecomando il tasto 'pausa' è a sinistra di 'stop' (per applicare la modifica riavvia FileCommander)."
+
+#: ../ui.py:509 ../ui.py:633
+msgid "View or edit file (if size < 1MB)"
+msgstr "Visualizza o modifica il file (se inferiore a 1 MB)"
+
+#: ../addons/key_actions.py:402 ../addons/key_actions.py:404
+#, python-format
+msgid "View or edit this %s script"
+msgstr "Visualizza o modifica questo script %s"
+
+#: ../addons/type_utils.py:173
+msgid "WARNING!"
+msgstr "ATTENZIONE!"
+
+#: ../addons/key_actions.py:622
+msgid "What do you want to play?\n"
+msgstr "Cosa vuoi riprodurre?\n"
+
+#: ../ui.py:103
+msgid "Yes"
+msgstr "Sì"
+
+#: ../ui.py:1402
+msgid "You can set the number of letters from the beginning of the current file name as the text pre-filled into virtual keyboard for easier input via group selection."
+msgstr "Numero di lettere iniziali del nome del file corrente da inserire già nella tastiera virtuale, per facilitare la selezione di gruppo."
+
+#: ../ui.py:1404
+msgid "You can set the number of letters from the end of the current file name as the text pre-filled into virtual keyboard for easier input via group selection."
+msgstr "Numero di lettere finali del nome del file corrente da inserire già nella tastiera virtuale, per facilitare la selezione di gruppo."
+
+#: ../ui.py:1400
+msgid "You can set what will group selection use - start of title, end of title or contains in title."
+msgstr "Scegli dove cercare nella selezione di gruppo: inizio del nome, fine del nome o in tutto il nome."
+
+#: ../addons/key_actions.py:523
+#, python-format
+msgid "You can't usefully run '%s' on '%s'."
+msgstr "Non ha senso eseguire '%s' su '%s'."
+
+#: ../addons/key_actions.py:506
+#, python-format
+msgid "You can't usefully run '%s' on a directory."
+msgstr "Non ha senso eseguire '%s' su una cartella."
+
+#: ../ui.py:274
+#, python-format
+msgid "[D]%s%s[F]%s%s"
+msgstr "[D]%s%s[F]%s%s"
+
+#: ../addons/type_utils.py:154 ../addons/type_utils.py:340
+msgid "case insensitive"
+msgstr "ignora maiuscole/minuscole"
+
+#: ../addons/type_utils.py:154 ../addons/type_utils.py:340
+msgid "case sensitive"
+msgstr "distingue maiuscole/minuscole"
+
+#: ../ui.py:148
+msgid "contains in title"
+msgstr "contenuto nel nome"
+
+#: ../ui.py:1617
+msgid "contains..."
+msgstr "contiene..."
+
+#: ../ui.py:563 ../ui.py:876 ../ui.py:1004 ../ui.py:1846
+msgid "copy file"
+msgstr "copia file"
+
+#: ../ui.py:563 ../ui.py:876 ../ui.py:1006 ../ui.py:1844
+msgid "copy folder"
+msgstr "copia cartella"
+
+#: ../ui.py:1198
+msgid "create symlink ..."
+msgstr "creazione collegamento simbolico..."
+
+#: ../ui.py:270 ../ui.py:271
+msgid "d"
+msgstr "d"
+
+#: ../ui.py:148
+msgid "end title"
+msgstr "fine del nome"
+
+#: ../ui.py:1615
+msgid "ends with..."
+msgstr "termina con..."
+
+#: ../addons/type_utils.py:175
+msgid "for DATA LOSS OR DAMAGE !!!"
+msgstr "PER PERDITA O DANNI AI DATI !!!"
+
+#: ../ui.py:992 ../ui.py:1021 ../ui.py:1054 ../ui.py:1779 ../ui.py:1814 ../ui.py:1849
+msgid "from dir"
+msgstr "dalla cartella"
+
+#: ../addons/type_utils.py:172
+msgid "has been CHANGED! Do you want to save it?"
+msgstr "è stato MODIFICATO! Vuoi salvarlo?"
+
+#: ../Console.py:29
+msgid "hide"
+msgstr "nascondi"
+
+#: ../addons/key_actions.py:307
+#, python-format
+msgid "in %s selected file"
+msgid_plural "in %s selected files"
+msgstr[0] "in %s file selezionato"
+msgstr[1] "in %s file selezionati"
+
+#: ../addons/ipk.py:25
+msgid "install/unpack ipk Files"
+msgstr "installa/estrai file ipk"
+
+#: ../plugin.py:15
+msgid "manage local Files"
+msgstr "gestisci i file locali"
+
+#: ../ui.py:563 ../ui.py:876 ../ui.py:1068 ../ui.py:1811
+msgid "move file"
+msgstr "sposta file"
+
+#: ../ui.py:563 ../ui.py:876 ../ui.py:1070
+msgid "move folder"
+msgstr "sposta cartella"
+
+#: ../ui.py:270 ../ui.py:271
+msgid "n"
+msgstr "n"
+
+#: ../ui.py:1208
+msgid "new.txt"
+msgstr "nuovo.txt"
+
+#: ../FileList.py:237
+msgid "nothing connected"
+msgstr "nessun dispositivo collegato"
+
+#: ../addons/key_actions.py:69
+msgid "play Files"
+msgstr "riproduci file"
+
+#: ../addons/type_utils.py:43
+msgid "play/show Files"
+msgstr "riproduci/mostra file"
+
+#: ../addons/key_actions.py:399
+msgid "python"
+msgstr "python"
+
+#: ../ui.py:270 ../ui.py:271
+msgid "s"
+msgstr "s"
+
+#: ../addons/key_actions.py:154
+msgid "script 'sterr':"
+msgstr "script 'stderr':"
+
+#: ../addons/key_actions.py:152
+msgid "script 'stout':"
+msgstr "script 'stdout':"
+
+#: ../addons/key_actions.py:401
+msgid "shell"
+msgstr "shell"
+
+#: ../ui.py:148
+msgid "start title"
+msgstr "inizio del nome"
+
+#: ../ui.py:1613
+msgid "starts with..."
+msgstr "inizia con..."
+
+#: ../ui.py:992 ../ui.py:1054 ../ui.py:1814 ../ui.py:1849
+msgid "to dir"
+msgstr "alla cartella"
+
+#: ../addons/unrar.py:16
+msgid "unpack Rar Files"
+msgstr "estrai file rar"
+
+#: ../addons/unarchiver.py:21
+msgid "unpack archives"
+msgstr "estrai archivi"
+
+#: ../addons/gz.py:17
+msgid "unpack gzip Files"
+msgstr "estrai file gzip"
+
+#: ../addons/tar.py:12
+msgid "unpack tar/compressed tar Files"
+msgstr "estrai file tar/tar compressi"
+
+#: ../addons/unzip.py:17
+msgid "unpack zip Files"
+msgstr "estrai file zip"
+
+#: ../ui.py:67
+msgid "v"
+msgstr "v"
+
+#: ../ui.py:102
+msgid "without"
+msgstr "nessuno"
