@@ -69,11 +69,11 @@ pvers = "%s%s" % (_("v"), "2.14")
 MOVIEEXTENSIONS = {"cuts": "movieparts", "meta": "movieparts", "ap": "movieparts", "sc": "movieparts", "eit": "movieparts"}
 
 def _make_filter(media_type):
-	return "(?i)^.*\.(" + '|'.join(sorted((ext for ext, type in EXTENSIONS.items() if type == media_type))) + ")$"
+	return r"(?i)^.*\.(" + '|'.join(sorted((ext for ext, type in EXTENSIONS.items() if type == media_type))) + ")$"
 
 
 def _make_rec_filter():
-	return "(?i)^.*\.(" + '|'.join(sorted(["ts"] + [ext == "eit" and ext or "ts." + ext for ext in MOVIEEXTENSIONS.keys()])) + ")$"
+	return r"(?i)^.*\.(" + '|'.join(sorted(["ts"] + [ext == "eit" and ext or "ts." + ext for ext in MOVIEEXTENSIONS.keys()])) + ")$"
 
 movie = _make_filter("movie")
 music = _make_filter("music")
@@ -316,6 +316,13 @@ def freeDiskSpace(path):
 glob_running = False
 
 
+class InfoList(List):
+	"""List.updateList() asserts that the number of entries is unchanged, but ours vary."""
+
+	def updateList(self, list):
+		self.setList(list)
+
+
 class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 	skin = """
 	<screen position="40,80" size="1200,600" resolution="1280,720" title="">
@@ -402,12 +409,12 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 
 		# set current folder
 		self["list_left_head1"] = Label(path_left)
-		self["list_left_head2"] = List()
+		self["list_left_head2"] = InfoList()
 		self["list_left_filename"] = Label()
 		self["list_left_free"] = Label()
 
 		self["list_right_head1"] = Label(path_right)
-		self["list_right_head2"] = List()
+		self["list_right_head2"] = InfoList()
 		self["list_right_filename"] = Label()
 		self["list_right_free"] = Label()
 
@@ -599,7 +606,7 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 		menu.append((_("Go to default directory"), self.goDefaultfolder))			#yellow
 		menu.append((self.help_run_file(), self.run_file))					#
 		menu.append((self.help_run_ffprobe(), self.run_ffprobe))				#
-		menu.append((_("Settings..."), boundFunction(self.session.openWithCallback, self.goRestart, Setup))) #menu
+		menu.append((_("Settings..."), self.goMenu)) #menu
 		menu.append((_("Go to bookmarked folder"), self.goBookmarkedfolder))			#blue
 		keys += ["", "", "", "yellow", "", "", "menu", "blue"]
 
@@ -786,7 +793,7 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 			if retval:
 				self.finishedCB(retval)
 		else:
-			job_manager.AddJob(job, onSuccess=self.finishedCB)
+			job_manager.AddJob(job, onSuccess=self.finishedCB, onFail=self.failCB)
 
 	def failCB(self, job, task, problems):
 		task.setProgress(100)
@@ -970,7 +977,10 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 			if sourceDir is None:
 				return
 			if sourceDir not in filename:
-				os.remove(sourceDir + filename)
+				try:
+					os.remove(sourceDir + filename)
+				except OSError as oe:
+					self.session.open(MessageBox, _("%s: %s") % (sourceDir + filename, oe.strerror), type=MessageBox.TYPE_ERROR, simple=True)
 				self.doRefresh()
 			else:
 				self.addJob([filename], [sourceDir])
@@ -1126,7 +1136,7 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 		testfile = filename[:-1]
 		if (filename is None) or (sourceDir is None):
 			return
-		if path.islink(testfile):
+		if os.path.islink(testfile):
 			return
 		self.session.openWithCallback(self.domakeSymlink, MessageBox, movetext + " %s in %s" % (filename, targetDir), type=MessageBox.TYPE_YESNO, default=True, simple=True)
 
@@ -1419,13 +1429,13 @@ class FileCommanderScreenFileSelect(Screen, HelpableScreen, key_actions):
 
 		# set current folder
 		self["list_left_head1"] = Label(path_left)
-		self["list_left_head2"] = List()
+		self["list_left_head2"] = InfoList()
 		self["list_left_select"] = Label()
 		self["list_left_filename"] = Label()
 		self["list_left_free"] = Label()
 
 		self["list_right_head1"] = Label(path_right)
-		self["list_right_head2"] = List()
+		self["list_right_head2"] = InfoList()
 		self["list_right_select"] = Label()
 		self["list_right_filename"] = Label()
 		self["list_right_free"] = Label()
@@ -1725,7 +1735,10 @@ class FileCommanderScreenFileSelect(Screen, HelpableScreen, key_actions):
 		if result:
 			for file in self.delete_files:
 				print('delete:', file)
-				os.remove(file)
+				try:
+					os.remove(file)
+				except OSError as oe:
+					Notifications.AddNotification(MessageBox, _("%s: %s") % (file, oe.strerror), type=MessageBox.TYPE_ERROR, simple=True)
 			self.exit([self.delete_dirs], self.delete_updateDirs)
 
 # ## move select ###
@@ -1902,7 +1915,7 @@ class FileCommanderFileStatInfo(Screen, key_actions, stat_info):
 
 		self.list = []
 
-		self["list"] = List(self.list)
+		self["list"] = InfoList(self.list)
 		self["filename"] = Label()
 		self["link_sep"] = Label()
 		self["link_label"] = Label()

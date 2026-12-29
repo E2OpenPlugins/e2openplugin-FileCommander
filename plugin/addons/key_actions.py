@@ -24,6 +24,7 @@ from Tools import Notifications
 # added
 from Plugins.Extensions.FileCommander.UnitConversions import UnitScaler, UnitMultipliers
 from Plugins.Extensions.FileCommander.Console import Console
+from Plugins.Extensions.FileCommander.Directories import shellquote
 
 # Various
 from mimetypes import guess_type
@@ -191,6 +192,8 @@ class task_postconditions(Condition):
 
 def task_processStdout(data):
 	global task_Stout
+	if isinstance(data, bytes):
+		data = data.decode('utf-8', errors='replace')
 	for line in data.split('\n'):
 		if line:
 			task_Stout.append(line)
@@ -256,11 +259,12 @@ class key_actions(stat_info):
 
 	def do_change_mod(self, answer):
 		answer = answer and answer[1]
-		# sourceDir = dirsource.getCurrentDirectory() #self.SOURCELIST.getCurrentDirectory()
-		if answer == "CHMOD644":
-			os.system("chmod 644 " + self.longname)
-		elif answer == "CHMOD755":
-			os.system("chmod 755 " + self.longname)
+		mode = {"CHMOD644": 0o644, "CHMOD755": 0o755}.get(answer)
+		if mode:
+			try:
+				os.chmod(self.longname, mode)
+			except OSError as oe:
+				self.session.open(MessageBox, _("%s: %s") % (self.longname, oe.strerror), type=MessageBox.TYPE_ERROR, simple=True)
 		self.doRefresh()
 
 	def dirContentSize(self, directory, humanized=True):
@@ -371,7 +375,7 @@ class key_actions(stat_info):
 	@staticmethod
 	def fileFilter():
 		if config.plugins.filecommander.extension.value == "myfilter":
-			return "^.*\.%s" % config.plugins.filecommander.my_extension.value
+			return r"^.*\.%s" % config.plugins.filecommander.my_extension.value
 		else:
 			return config.plugins.filecommander.extension.value
 
@@ -421,25 +425,15 @@ class key_actions(stat_info):
 			if ionice:
 				ionice = 'ionice -c %d ' % ionice
 			priority = '%s%s' % (nice, ionice)
-			if self.commando.endswith('.sh'):
-				if os.access(self.commando, os.X_OK):
-					if 'PAR' in answer:
-						cmdline = "%s%s '%s'" % (priority, self.commando, self.parameter)
-					else:
-						cmdline = "%s%s" % (priority, self.commando)
-				else:
-					if 'PAR' in answer:
-						cmdline = "%s/bin/sh %s '%s'" % (priority, self.commando, self.parameter)
-					else:
-						cmdline = "%s/bin/sh %s" % (priority, self.commando)
-			else:
-				if 'PAR' in answer:
-					cmdline = "%s/usr/bin/python3 %s '%s'" % (priority, self.commando, self.parameter)
-				else:
-					cmdline = "%s/usr/bin/python3 %s" % (priority, self.commando)
+			cmdline = shellquote(self.commando)
+			if not self.commando.endswith('.sh'):
+				cmdline = "/usr/bin/python3 " + cmdline
+			elif not os.access(self.commando, os.X_OK):
+				cmdline = "/bin/sh " + cmdline
+			if 'PAR' in answer:
+				cmdline += " " + shellquote(self.parameter)
 			# change cwd for script before run
-			script_dir = os.path.dirname(self.commando)
-			cmdline = "cd '%s'; %s" % (script_dir, cmdline)
+			cmdline = "cd %s; %s%s" % (shellquote(os.path.dirname(self.commando)), priority, cmdline)
 		elif answer == "VIEW":
 			try:
 				yfile = os.stat(self.commando)
@@ -492,7 +486,7 @@ class key_actions(stat_info):
 				self._opkgArgs = ("install", pkg)
 				self.session.openWithCallback(self.doOpkgCB, MessageBox, _("Program '%s' needs to be installed to run this action.\nInstall the '%s' package to install the program?") % (prog, pkg), type=MessageBox.TYPE_YESNO, default=True, simple=True)
 			else:
-				self.session.open(MessageBox, _("Program '%s' not installed.\nThe package containing this program isn't known.") % (prog, how_to), type=MessageBox.TYPE_ERROR, close_on_any_key=True, simple=True)
+				self.session.open(MessageBox, _("Program '%s' not installed.\nThe package containing this program isn't known.") % prog, type=MessageBox.TYPE_ERROR, close_on_any_key=True, simple=True)
 			return
 
 		filename = self.SOURCELIST.getFilename()
@@ -568,7 +562,7 @@ class key_actions(stat_info):
 				self.session.openWithCallback(self.doOpkgCB, MessageBox, _("Program '%s' needs to be installed to run the '%s' action.\nUninstall the '%s' package to uninstall the program?") % (prog, prog, pkg), type=MessageBox.TYPE_YESNO, default=True, simple=True)
 				return True
 			else:
-				self.session.open(MessageBox, _("Program '%s' is installed.\nThe package containing this program isn't known, so it can't be uninstalled.") % (prog, how_to), type=MessageBox.TYPE_ERROR, close_on_any_key=True, simple=True)
+				self.session.open(MessageBox, _("Program '%s' is installed.\nThe package containing this program isn't known, so it can't be uninstalled.") % prog, type=MessageBox.TYPE_ERROR, close_on_any_key=True, simple=True)
 		return False
 
 	def doOpkgCB(self, ans):
@@ -713,7 +707,7 @@ class key_actions(stat_info):
 				self.session.open(DVD.DVDPlayer, dvd_filelist=[longname])
 		elif filetype in AUDIO_EXTENSIONS:
 			self.play_music(self.SOURCELIST)
-		elif filetype == ".rar" or re.search('\.r\d+$', filetype):
+		elif filetype == ".rar" or re.search(r'\.r\d+$', filetype):
 			self.session.openWithCallback(self.onFileActionCB, RarMenuScreen, self.SOURCELIST, self.TARGETLIST)
 		elif testFileName.endswith(".tar.gz") or filetype in (".tgz", ".tar"):
 			self.session.openWithCallback(self.onFileActionCB, TarMenuScreen, self.SOURCELIST, self.TARGETLIST)

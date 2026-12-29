@@ -57,10 +57,9 @@ class RarMenuScreen(ArchiverMenuScreen):
 		if stdlog:
 			print("[RarMenuScreen] checkPW stdout", len(stdlog))
 			print(stdlog)
-			if 'Corrupt file or wrong password.' in stdlog.decode():
+			if p.wait() == 11 or b'Corrupt file or wrong password.' in stdlog:  # 11: wrong password
 				print("[RarMenuScreen] pw incorrect!")
-				length = config.plugins.filecommander.input_length.value
-				self.session.openWithCallback(self.setPW, InputBox, text="", visible_width=length, overwrite=False, firstpos_end=True, allmarked=False, title=_("Please enter password"), windowTitle=_("%s is password protected.") % self.filename)
+				self.session.openWithCallback(self.setPW, InputBox, text="", visible_width=40, overwrite=False, firstpos_end=True, allmarked=False, title=_("Please enter password"), windowTitle=_("%s is password protected.") % self.filename)
 			else:
 				print("[RarMenuScreen] pw correct!")
 				self.unpackModus(self.selectId)
@@ -87,17 +86,17 @@ class RarMenuScreen(ArchiverMenuScreen):
 			self.unpackEConsoleApp(cmd, exePath=self.unrar, logCallback=self.log)
 
 	def log(self, data):
-		data = data.decode()
+		data = data.decode(errors="replace")
 		# print("[RarMenuScreen] log", data)
-		status = re.findall('(\d+)%', data)
+		status = re.findall(r'(\d+)%', data)
 		if status:
 			if not status[0] in self.ulist:
 				self.ulist.append((status[0]))
-				self.chooseMenuList2.setList(map(self.UnpackListEntry, status))
+				self.chooseMenuList2.setList(list(map(self.UnpackListEntry, status)))
 				self['unpacking'].selectionEnabled(0)
 
 		if 'All OK' in data:
-			self.chooseMenuList2.setList(map(self.UnpackListEntry, ['100']))
+			self.chooseMenuList2.setList([self.UnpackListEntry('100')])
 			self['unpacking'].selectionEnabled(0)
 
 	def extractDone(self, filename, data):

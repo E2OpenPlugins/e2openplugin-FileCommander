@@ -144,7 +144,7 @@ class ArchiverMenuScreen(Screen):
 			print("[ArchiverMenuScreen]", msg)
 			self.session.open(MessageBox, msg, MessageBox.TYPE_ERROR, simple=True)
 			return
-		output = list(map(str.splitlines, [o.decode() for o in p.communicate()]))
+		output = list(map(str.splitlines, [o.decode(errors="replace") for o in p.communicate()]))
 		if output[0] and output[1]:
 			output[1].append("----------")
 		self.extractlist = [(l,) for l in output[1] + output[0]]
@@ -201,7 +201,7 @@ class ArchiverMenuScreen(Screen):
 		self.session.open(MessageBox, message, type, timeout=timeout, simple=True)
 
 	def logerrs(self, data):
-		self.errlog += data
+		self.errlog += data.decode(errors="replace")
 
 	def cancel(self):
 		self.close(False)

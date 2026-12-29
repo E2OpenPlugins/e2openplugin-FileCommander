@@ -32,6 +32,7 @@ from Tools.TextBoundary import getTextBoundarySize
 
 import skin
 
+from shutil import copyfile
 import os
 
 # for locale (gettext)
@@ -179,23 +180,25 @@ class vEditor(Screen, HelpableScreen):
 			self.close()
 
 	def GetFileData(self, fx):
-		try:
-			flines = open(fx, "r")
-			lineNo = 1
-			for line in flines:
-				self.list.append(str(lineNo).zfill(4) + ": " + line)
-				lineNo += 1
-			flines.close()
-			self["list_head"] = Label(fx)
-		except:
-			pass
+		# iso-8859-1 decodes any byte, so the file is always read completely and written back unchanged
+		for self.encoding in ("utf-8", "iso-8859-1"):
+			try:
+				with open(fx, "r", encoding=self.encoding) as f:
+					lines = f.readlines()
+			except UnicodeDecodeError:
+				continue
+			except OSError as err:
+				print("[FileCommander] can't read %s: %s" % (fx, err))
+				break
+			self.list.extend("%04d: %s" % (i, line) for i, line in enumerate(lines, 1))
+			break
 
 	def editLine(self):
 		try:
 			self.findtab = -1
 			self.selLine = self["filedata"].getSelectionIndex()
 			self.oldLine = self.list[self.selLine]
-			my_editableText = self.list[self.selLine][:-1]
+			my_editableText = self.list[self.selLine].rstrip("\n")
 			editableText = my_editableText.partition(": ")[2]
 			# os.system('echo %s %s >> /tmp/test.log' % ("oldline_a :", str(len(editableText))))
 			if len(editableText) == 0:
@@ -299,19 +302,21 @@ class vEditor(Screen, HelpableScreen):
 
 	def SaveFile(self, answer):
 		if answer is True:
+			content = "".join(x.partition(": ")[2] for x in self.list)
+			try:
+				data = content.encode(self.encoding)
+			except UnicodeEncodeError:
+				data = content.encode("utf-8")
 			try:
 				if fileExists(self.file_name):
-					os.system("cp " + self.file_name + " " + self.file_name + ".bak")
-				eFile = open(self.file_name, "w")
-				for x in self.list:
-					my_x = x.partition(": ")[2]
-					eFile.writelines(my_x)
-				eFile.close()
-			except:
-				pass
-			self.close()
-		else:
-			self.close()
+					copyfile(self.file_name, self.file_name + ".bak")
+				with open(self.file_name, "wb") as f:
+					f.write(data)
+			except OSError as oe:
+				# keep the editor open, the changes would be lost otherwise
+				self.session.open(MessageBox, "%s: %s" % (self.file_name, oe.strerror), MessageBox.TYPE_ERROR)
+				return
+		self.close()
 
 	def search(self):
 		self.foundIndexes = []

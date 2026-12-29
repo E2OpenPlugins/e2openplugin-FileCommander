@@ -43,14 +43,14 @@ imagePath = resolveFilename(SCOPE_PLUGINS, base="Extensions/FileCommander/images
 
 
 def getPNGByExt(name):
-	basename, ext = os.path.splitext(name)
+	basename, ext = os.path.splitext(name.lower())
 	if ext.startswith('.'):
 		ext = ext[1:]
 	if ext == "gz":
 		_, ex = os.path.splitext(basename)
 		if ex == ".tar":
 			ext = "tgz"
-	elif re.match("^r\d+$", ext):
+	elif re.match(r"^r\d+$", ext):
 		ext = "rar"
 
 	if ext in EXTENSIONS:
