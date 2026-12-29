@@ -7,6 +7,7 @@ from Components.config import config, getConfigListEntry
 from Components.Label import Label
 from Components.ActionMap import ActionMap, HelpableActionMap
 from Components.MenuList import MenuList
+from Components.MovieList import IMAGE_EXTENSIONS
 from Components.AVSwitch import AVSwitch
 from Components.Pixmap import Pixmap
 from Components.Sources.StaticText import StaticText
@@ -26,12 +27,13 @@ from Tools.BoundFunction import boundFunction
 
 # Various
 from Plugins.Extensions.FileCommander.InputBox import InputBoxWide
-from enigma import eTimer, ePicLoad, getDesktop, gFont, eSize
+from enigma import eTimer, ePicLoad
 
 from Tools.TextBoundary import getTextBoundarySize
 
 import skin
 
+from shutil import copyfile
 import os
 
 # for locale (gettext)
@@ -84,17 +86,17 @@ class MoviePlayer(Movie_Audio_Player):
 class vEditor(Screen, HelpableScreen):
 
 	skin = """
-		<screen position="40,80" size="1200,600" title="">
+		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_head" position="10,10" size="1170,45" font="Regular;20" foregroundColor="#00fff000"/>
 			<widget name="filedata"  scrollbarMode="showOnDemand" position="10,60" size="1160,500" itemHeight="25"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
 			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
-			<widget source="key_blue" render="Label" position="985,570" size="260,25" transparent="1" font="Regular;20"/>
-			<ePixmap position="70,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" transparent="1" alphatest="on"/>
-			<ePixmap position="365,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" transparent="1" alphatest="on"/>
-			<ePixmap position="660,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" transparent="1" alphatest="on"/>
-			<ePixmap position="955,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" transparent="1" alphatest="on"/>
+			<widget source="key_blue" render="Label" position="985,570" size="205,25" transparent="1" font="Regular;20"/>
+			<ePixmap position="70,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="365,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="660,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="955,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" scale="1" transparent="1" alphatest="blend"/>
 			### do not remove this line. Set x-size and font same as is set "input" in InputBoxWide screen ###
 			<widget name="InputBoxWide_input" position="0,0" size="1080,0" font="Regular;22"/>
 			###
@@ -179,23 +181,25 @@ class vEditor(Screen, HelpableScreen):
 			self.close()
 
 	def GetFileData(self, fx):
-		try:
-			flines = open(fx, "r")
-			lineNo = 1
-			for line in flines:
-				self.list.append(str(lineNo).zfill(4) + ": " + line)
-				lineNo += 1
-			flines.close()
-			self["list_head"] = Label(fx)
-		except:
-			pass
+		# iso-8859-1 decodes any byte, so the file is always read completely and written back unchanged
+		for self.encoding in ("utf-8", "iso-8859-1"):
+			try:
+				with open(fx, "r", encoding=self.encoding) as f:
+					lines = f.readlines()
+			except UnicodeDecodeError:
+				continue
+			except OSError as err:
+				print("[FileCommander] can't read %s: %s" % (fx, err))
+				break
+			self.list.extend("%04d: %s" % (i, line) for i, line in enumerate(lines, 1))
+			break
 
 	def editLine(self):
 		try:
 			self.findtab = -1
 			self.selLine = self["filedata"].getSelectionIndex()
 			self.oldLine = self.list[self.selLine]
-			my_editableText = self.list[self.selLine][:-1]
+			my_editableText = self.list[self.selLine].rstrip("\n")
 			editableText = my_editableText.partition(": ")[2]
 			# os.system('echo %s %s >> /tmp/test.log' % ("oldline_a :", str(len(editableText))))
 			if len(editableText) == 0:
@@ -299,19 +303,21 @@ class vEditor(Screen, HelpableScreen):
 
 	def SaveFile(self, answer):
 		if answer is True:
+			content = "".join(x.partition(": ")[2] for x in self.list)
+			try:
+				data = content.encode(self.encoding)
+			except UnicodeEncodeError:
+				data = content.encode("utf-8")
 			try:
 				if fileExists(self.file_name):
-					os.system("cp " + self.file_name + " " + self.file_name + ".bak")
-				eFile = open(self.file_name, "w")
-				for x in self.list:
-					my_x = x.partition(": ")[2]
-					eFile.writelines(my_x)
-				eFile.close()
-			except:
-				pass
-			self.close()
-		else:
-			self.close()
+					copyfile(self.file_name, self.file_name + ".bak")
+				with open(self.file_name, "wb") as f:
+					f.write(data)
+			except OSError as oe:
+				# keep the editor open, the changes would be lost otherwise
+				self.session.open(MessageBox, "%s: %s" % (self.file_name, oe.strerror), MessageBox.TYPE_ERROR)
+				return
+		self.close()
 
 	def search(self):
 		self.foundIndexes = []
@@ -401,16 +407,14 @@ class SetupEditor(ConfigListScreen, Screen):
 
 
 class ImageViewer(Screen, HelpableScreen):
-	s, w, h = 30, getDesktop(0).size().width(), getDesktop(0).size().height()
 	skin = """
-		<screen position="0,0" size="%d,%d" flags="wfNoBorder">
-			<eLabel position="0,0" zPosition="0" size="%d,%d" backgroundColor="#00000000" />
-			<widget name="image" position="%d,%d" size="%d,%d" zPosition="1" alphatest="on" />
-			<widget name="status" position="%d,%d" size="20,20" zPosition="2" pixmap="icons/record.png" alphatest="on" />
-			<widget name="icon" position="%d,%d" size="20,20" zPosition="2" pixmap="icons/ico_mp_play.png"  alphatest="on" />
-			<widget source="message" render="Label" position="%d,%d" size="%d,25" font="Regular;20" halign="left" foregroundColor="#0038FF48" zPosition="2" noWrap="1" transparent="1" />
-		</screen>
-		""" % (w, h, w, h, s, s, w - (s * 2), h - (s * 2), s + 5, s + 2, s + 25, s + 2, s + 45, s, w - (s * 2) - 50)
+		<screen position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder">
+			<eLabel position="0,0" zPosition="0" size="1280,720" backgroundColor="#00000000"/>
+			<widget name="image" position="30,30" size="1220,660" zPosition="1" alphatest="on"/>
+			<widget name="status" position="35,32" size="20,20" zPosition="2" pixmap="icons/record.png" scale="1" alphatest="blend"/>
+			<widget name="icon" position="55,32" size="20,20" zPosition="2" pixmap="icons/ico_mp_play.png" scale="1" alphatest="blend"/>
+			<widget source="message" render="Label" position="80,30" size="1170,25" font="Regular;20" halign="left" foregroundColor="#0038FF48" zPosition="2" noWrap="1" transparent="1"/>
+		</screen>"""
 
 	def __init__(self, session, fileList, index, path, filename):
 		Screen.__init__(self, session)
@@ -437,7 +441,6 @@ class ImageViewer(Screen, HelpableScreen):
 		self.filename = filename
 		self.fileListLen = 0
 		self.currentIndex = 0
-		self.directoryCount = 0
 
 		self.displayNow = True
 
@@ -452,14 +455,13 @@ class ImageViewer(Screen, HelpableScreen):
 		self.onFirstExecBegin.append(self.firstExecBegin)
 
 	def firstExecBegin(self):
-		# Ensure that Plugins.Extensions.PicturePlayer exists and
-		# that the config.pic config variables have been initialised.
+		# Use the settings of the PicturePlayer extension if it is installed.
+		self.resize, self.infoline, self.loop = 1, True, True
 		try:
-			import Plugins.Extensions.PicturePlayer.ui
-		except:
-			self.session.open(MessageBox, _("The Image Viewer component of the File Commander requires the PicturePlayer extension. Install PicturePlayer to enable this operation."), MessageBox.TYPE_ERROR)
-			self.close()
-			return
+			import Plugins.Extensions.PicturePlayer.ui  # noqa: F401
+			self.resize, self.infoline, self.loop = int(config.pic.resize.value), config.pic.infoline.value, config.pic.loop.value
+		except ImportError:
+			print("[FileCommander] PicturePlayer is not installed, using default picture settings")
 
 		if self.fileListLen >= 0:
 			self.setPictureLoadPara()
@@ -480,7 +482,11 @@ class ImageViewer(Screen, HelpableScreen):
 	def keyYellow(self):
 		if self.fileListLen < 0:
 			return
-		from Plugins.Extensions.PicturePlayer.ui import Pic_Exif
+		try:
+			from Plugins.Extensions.PicturePlayer.ui import Pic_Exif
+		except ImportError:
+			self.session.open(MessageBox, _("The Image Viewer component of the File Commander requires the PicturePlayer extension. Install PicturePlayer to enable this operation."), MessageBox.TYPE_ERROR)
+			return
 		self.session.open(Pic_Exif, self.pictureLoad.getInfo(self.fileList[self.lsatIndex]))
 
 	def keyBlue(self):
@@ -505,41 +511,22 @@ class ImageViewer(Screen, HelpableScreen):
 			sc[0],
 			sc[1],
 			0,
-			int(config.pic.resize.value),
+			self.resize,
 			'#00000000'
 		])
 		self["icon"].hide()
-		if not config.pic.infoline.value:
+		if not self.infoline:
 			self["message"].setText("")
 		self.startDecode()
 
 	def makeFileList(self, fileList, path):
-		i = 0
-		start_pic = -1
+		self.currentIndex = 0
 		for x in fileList:
-			l = len(fileList[0])
-			if x[0][0] is not None:
-				testfilename = x[0][0].lower()
-			else:
-				testfilename = x[0][0]  # "empty"
-			if l == 3 or l == 2:
-				if not x[0][1] and ((testfilename.endswith(".jpg")) or (testfilename.endswith(".jpeg")) or (testfilename.endswith(".jpe")) or (testfilename.endswith(".png")) or (testfilename.endswith(".bmp"))):
-					if self.filename == x[0][0]:
-						start_pic = i
-					i += 1
-					self.fileList.append(path + x[0][0])
-				else:
-					self.directoryCount += 1
-			else:
-				testfilename = x[4].lower()
-				if (testfilename.endswith(".jpg")) or (testfilename.endswith(".jpeg")) or (testfilename.endswith(".jpe")) or (testfilename.endswith(".png")) or (testfilename.endswith(".bmp")):
-					if self.filename == x[0][0]:
-						start_pic = i
-					i += 1
-					self.fileList.append(x[4])
-		self.currentIndex = start_pic
-		if self.currentIndex < 0 or start_pic < 0:
-			self.currentIndex = 0
+			name, isDir = x[0][:2]
+			if name and not isDir and os.path.splitext(name)[1].lower() in IMAGE_EXTENSIONS:
+				if self.filename == name:
+					self.currentIndex = len(self.fileList)
+				self.fileList.append(path + name)
 		self.fileListLen = len(self.fileList) - 1
 
 	def showPicture(self):
@@ -581,7 +568,8 @@ class ImageViewer(Screen, HelpableScreen):
 
 	def cbSlideShow(self):
 		print("slide to next Picture index=" + str(self.lsatIndex))
-		if not config.pic.loop.value and self.lsatIndex == self.fileListLen:
-			self.PlayPause()
+		if not self.loop and self.lsatIndex == self.fileListLen:
+			self.keyBlue()  # last picture, stop the slide show
+			return
 		self.displayNow = True
 		self.showPicture()

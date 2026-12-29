@@ -41,7 +41,7 @@ from Tools.BoundFunction import boundFunction
 from Tools import Notifications
 
 # Various
-from enigma import eConsoleAppContainer, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, eTimer, getDesktop
+from enigma import eConsoleAppContainer, eTimer
 
 import os
 import stat
@@ -69,15 +69,11 @@ pvers = "%s%s" % (_("v"), "2.14")
 MOVIEEXTENSIONS = {"cuts": "movieparts", "meta": "movieparts", "ap": "movieparts", "sc": "movieparts", "eit": "movieparts"}
 
 def _make_filter(media_type):
-	return "(?i)^.*\.(" + '|'.join(sorted((ext for ext, type in EXTENSIONS.items() if type == media_type))) + ")$"
+	return r"(?i)^.*\.(" + '|'.join(sorted((ext for ext, type in EXTENSIONS.items() if type == media_type))) + ")$"
 
 
 def _make_rec_filter():
-	return "(?i)^.*\.(" + '|'.join(sorted(["ts"] + [ext == "eit" and ext or "ts." + ext for ext in MOVIEEXTENSIONS.keys()])) + ")$"
-
-FULLHD = False
-if getDesktop(0).size().width() >= 1920:
-	FULLHD = True
+	return r"(?i)^.*\.(" + '|'.join(sorted(["ts"] + [ext == "eit" and ext or "ts." + ext for ext in MOVIEEXTENSIONS.keys()])) + ")$"
 
 movie = _make_filter("movie")
 music = _make_filter("music")
@@ -320,107 +316,63 @@ def freeDiskSpace(path):
 glob_running = False
 
 
+class InfoList(List):
+	"""List.updateList() asserts that the number of entries is unchanged, but ours vary."""
+
+	def updateList(self, list):
+		self.setList(list)
+
+
 class FileCommanderScreen(Screen, HelpableScreen, key_actions):
-	if FULLHD:
-		skin = """
-		<screen position="40,80" size="1840,920" title="" >
-			<widget name="list_left_head1" position="10,5" size="890,28" itemHeight="28" font="Regular;24" foregroundColor="#00cccc40"/>
-			<widget name="list_left_filename" position="10,31" size="890,21" font="Regular;18" noWrap="1" foregroundColor="grey" backgroundColor="secondBG" transparent="1" zPosition="1"/>
-			<widget name="list_left_select" position="10,50" size="890,30" zPosition="1" font="Regular;24" transparent="1" foregroundColor="#0000cc60"/>
-			<widget source="list_left_head2" render="Listbox" position="10,50" size="890,30" foregroundColor="#00cccc40" selectionDisabled="1" transparent="1">
-				<convert type="TemplatedMultiContent">
-					{"template": [
-						MultiContentEntryText(pos = (30, 0), size = (173, 30), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-						MultiContentEntryText(pos = (250, 0), size = (135, 30), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-						MultiContentEntryText(pos = (500, 0), size = (390, 30), font = 0, flags = RT_HALIGN_LEFT, text = 15), # index 15 is the modification time
-						],
-						"fonts": [gFont("Regular", 24)],
-						"itemHeight": 30,
-						"selectionEnabled": False
-					}
-				</convert>
-			</widget>
-			<widget name="list_right_head1" position="900,5" size="890,28" itemHeight="28" font="Regular;24" foregroundColor="#00cccc40"/>
-			<widget name="list_right_filename" position="900,31" size="890,21" font="Regular;18" noWrap="1" foregroundColor="grey" backgroundColor="secondBG" transparent="1" zPosition="1"/>
-			<widget name="list_right_select" position="900,50" size="890,30" zPosition="1" font="Regular;24" transparent="1" foregroundColor="#0000cc60"/>
-			<widget source="list_right_head2" render="Listbox" position="900,50" size="890,30" foregroundColor="#00cccc40" selectionDisabled="1" transparent="1">
-				<convert type="TemplatedMultiContent">
-					{"template": [
-						MultiContentEntryText(pos = (30, 0), size = (173, 30), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-						MultiContentEntryText(pos = (250, 0), size = (135, 30), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-						MultiContentEntryText(pos = (500, 0), size = (390, 30), font = 0, flags = RT_HALIGN_LEFT, text = 15), # index 15 is the modification time
-						],
-						"fonts": [gFont("Regular", 24)],
-						"itemHeight": 30,
-						"selectionEnabled": False
-					}
-				</convert>
-			</widget>
-			<widget name="list_left" position="10,80" size="890,765" itemHeight="45" scrollbarMode="showOnDemand"/>
-			<widget name="list_right" position="900,80" size="890,765" itemHeight="45" scrollbarMode="showOnDemand"/>
-			<widget name="list_left_free" position="30,845" size="200,25" font="Regular;22"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
-			<widget name="list_right_free" position="920,845" size="200,25" font="Regular;22"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
-			<widget name="sort_left" position="10,845" size="855,26" halign="center" font="Regular;23" foregroundColor="#00cccc40"/>
-			<widget name="sort_right" position="900,845" size="855,26" halign="center" font="Regular;23" foregroundColor="#00cccc40"/>
-			<widget source="key_red" render="Label" position="150,880" size="390,38" transparent="1" font="Regular;30"/>
-			<widget source="key_green" render="Label" position="593,880" size="390,38"  transparent="1" font="Regular;30"/>
-			<widget source="key_yellow" render="Label" position="1035,880" size="390,38" transparent="1" font="Regular;30"/>
-			<widget source="key_blue" render="Label" position="1488,880" size="390,38" transparent="1" font="Regular;30"/>
-			<ePixmap position="105,880" size="390,33" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" transparent="1" alphatest="on"/>
-			<ePixmap position="548,880" size="390,33" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" transparent="1" alphatest="on"/>
-			<ePixmap position="990,880" size="390,33" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" transparent="1" alphatest="on"/>
-			<ePixmap position="1433,880" size="390,33" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" transparent="1" alphatest="on"/>
-		</screen>"""
-	else:
-		skin = """
-		<screen position="40,80" size="1200,600" title="" >
-			<widget name="list_left_head1" position="10,5" size="570,21" font="Regular;18" foregroundColor="#00cccc00"/>
-			<widget name="list_left_filename" position="10,26" size="570,16" font="Regular;14" noWrap="1" foregroundColor="grey" backgroundColor="secondBG" transparent="1" zPosition="1"/>
-			<widget name="list_left_select" position="10,42" size="570,20" zPosition="1" font="Regular;18" transparent="1" foregroundColor="#0000cc60"/>
-			<widget source="list_left_head2" render="Listbox" position="10,42" size="570,20" foregroundColor="#00cccc00" selectionDisabled="1" transparent="1">
-				<convert type="TemplatedMultiContent">
-					{"template": [
-						MultiContentEntryText(pos = (0, 0), size = (115, 20), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-						MultiContentEntryText(pos = (130, 0), size = (90, 20), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-						MultiContentEntryText(pos = (235, 0), size = (260, 20), font = 0, flags = RT_HALIGN_LEFT, text = 15), # index 15 is the modification time
-						],
-						"fonts": [gFont("Regular", 18)],
-						"itemHeight": 20,
-						"selectionEnabled": False
-					}
-				</convert>
-			</widget>
-			<widget name="list_right_head1" position="610,5" size="570,21" font="Regular;18" foregroundColor="#00cccc00"/>
-			<widget name="list_right_filename" position="610,26" size="570,16" font="Regular;14" noWrap="1" foregroundColor="grey" backgroundColor="secondBG" transparent="1" zPosition="1"/>
-			<widget name="list_right_select" position="610,42" size="570,20" zPosition="1" font="Regular;18" transparent="1" foregroundColor="#0000cc60"/>
-			<widget source="list_right_head2" render="Listbox" position="610,42" size="570,20" foregroundColor="#00cccc00" selectionDisabled="1" transparent="1">
-				<convert type="TemplatedMultiContent">
-					{"template": [
-						MultiContentEntryText(pos = (0, 0), size = (115, 20), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-						MultiContentEntryText(pos = (130, 0), size = (90, 20), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-						MultiContentEntryText(pos = (235, 0), size = (260, 20), font = 0, flags = RT_HALIGN_LEFT, text = 15), # index 15 is the modification time
-						],
-						"fonts": [gFont("Regular", 18)],
-						"itemHeight": 20,
-						"selectionEnabled": False
-					}
-				</convert>
-			</widget>
-			<widget name="list_left" position="10,70" size="570,466" itemHeight="31" scrollbarMode="showOnDemand"/>
-			<widget name="list_right" position="610,70" size="570,466" itemHeight="31" scrollbarMode="showOnDemand"/>
-			<widget name="list_left_free" position="10,536" size="100,17" font="Regular;15"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
-			<widget name="list_right_free" position="610,536" size="100,17" font="Regular;15"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
-			<widget name="sort_left" position="10,536" size="570,17" halign="center" font="Regular;15" foregroundColor="#00cccc00"/>
-			<widget name="sort_right" position="610,536" size="570,17" halign="center" font="Regular;15" foregroundColor="#00cccc00"/>
-			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
-			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
-			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
-			<widget source="key_blue" render="Label" position="985,570" size="260,25" transparent="1" font="Regular;20"/>
-			<ePixmap position="70,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" transparent="1" alphatest="on"/>
-			<ePixmap position="365,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" transparent="1" alphatest="on"/>
-			<ePixmap position="660,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" transparent="1" alphatest="on"/>
-			<ePixmap position="955,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" transparent="1" alphatest="on"/>
-		</screen>"""
+	skin = """
+	<screen position="40,80" size="1200,600" resolution="1280,720" title="">
+		<widget name="list_left_head1" position="10,5" size="570,21" font="Regular;18" foregroundColor="#00cccc00"/>
+		<widget name="list_left_filename" position="10,26" size="570,16" font="Regular;14" noWrap="1" foregroundColor="#00a0a0a0" transparent="1" zPosition="1"/>
+		<widget name="list_left_select" position="10,42" size="570,20" zPosition="1" font="Regular;18" transparent="1" foregroundColor="#0000cc60"/>
+		<widget source="list_left_head2" render="Listbox" position="10,42" size="570,20" foregroundColor="#00cccc00" selectionDisabled="1" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+					MultiContentEntryText(pos = (0, 0), size = (115, 20), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
+					MultiContentEntryText(pos = (130, 0), size = (90, 20), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
+					MultiContentEntryText(pos = (235, 0), size = (260, 20), font = 0, flags = RT_HALIGN_LEFT, text = 15), # index 15 is the modification time
+					],
+					"fonts": [gFont("Regular", 18)],
+					"itemHeight": 20,
+					"selectionEnabled": False
+				}
+			</convert>
+		</widget>
+		<widget name="list_right_head1" position="610,5" size="570,21" font="Regular;18" foregroundColor="#00cccc00"/>
+		<widget name="list_right_filename" position="610,26" size="570,16" font="Regular;14" noWrap="1" foregroundColor="#00a0a0a0" transparent="1" zPosition="1"/>
+		<widget name="list_right_select" position="610,42" size="570,20" zPosition="1" font="Regular;18" transparent="1" foregroundColor="#0000cc60"/>
+		<widget source="list_right_head2" render="Listbox" position="610,42" size="570,20" foregroundColor="#00cccc00" selectionDisabled="1" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+					MultiContentEntryText(pos = (0, 0), size = (115, 20), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
+					MultiContentEntryText(pos = (130, 0), size = (90, 20), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
+					MultiContentEntryText(pos = (235, 0), size = (260, 20), font = 0, flags = RT_HALIGN_LEFT, text = 15), # index 15 is the modification time
+					],
+					"fonts": [gFont("Regular", 18)],
+					"itemHeight": 20,
+					"selectionEnabled": False
+				}
+			</convert>
+		</widget>
+		<widget name="list_left" position="10,70" size="570,466" itemHeight="31" scrollbarMode="showOnDemand"/>
+		<widget name="list_right" position="610,70" size="570,466" itemHeight="31" scrollbarMode="showOnDemand"/>
+		<widget name="list_left_free" position="10,536" size="100,17" font="Regular;15"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
+		<widget name="list_right_free" position="610,536" size="100,17" font="Regular;15"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
+		<widget name="sort_left" position="10,536" size="570,17" halign="center" font="Regular;15" foregroundColor="#00cccc00"/>
+		<widget name="sort_right" position="610,536" size="570,17" halign="center" font="Regular;15" foregroundColor="#00cccc00"/>
+		<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
+		<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
+		<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
+		<widget source="key_blue" render="Label" position="985,570" size="205,25" transparent="1" font="Regular;20"/>
+		<ePixmap position="70,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" scale="1" transparent="1" alphatest="blend"/>
+		<ePixmap position="365,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" scale="1" transparent="1" alphatest="blend"/>
+		<ePixmap position="660,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" scale="1" transparent="1" alphatest="blend"/>
+		<ePixmap position="955,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" scale="1" transparent="1" alphatest="blend"/>
+	</screen>"""
 
 	def __init__(self, session, path_left=None):
 		# path_left == "" means device list, whereas path_left == None means saved or default value
@@ -457,12 +409,12 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 
 		# set current folder
 		self["list_left_head1"] = Label(path_left)
-		self["list_left_head2"] = List()
+		self["list_left_head2"] = InfoList()
 		self["list_left_filename"] = Label()
 		self["list_left_free"] = Label()
 
 		self["list_right_head1"] = Label(path_right)
-		self["list_right_head2"] = List()
+		self["list_right_head2"] = InfoList()
 		self["list_right_filename"] = Label()
 		self["list_right_free"] = Label()
 
@@ -654,7 +606,7 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 		menu.append((_("Go to default directory"), self.goDefaultfolder))			#yellow
 		menu.append((self.help_run_file(), self.run_file))					#
 		menu.append((self.help_run_ffprobe(), self.run_ffprobe))				#
-		menu.append((_("Settings..."), boundFunction(self.session.openWithCallback, self.goRestart, Setup))) #menu
+		menu.append((_("Settings..."), self.goMenu)) #menu
 		menu.append((_("Go to bookmarked folder"), self.goBookmarkedfolder))			#blue
 		keys += ["", "", "", "yellow", "", "", "menu", "blue"]
 
@@ -841,7 +793,7 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 			if retval:
 				self.finishedCB(retval)
 		else:
-			job_manager.AddJob(job, onSuccess=self.finishedCB)
+			job_manager.AddJob(job, onSuccess=self.finishedCB, onFail=self.failCB)
 
 	def failCB(self, job, task, problems):
 		task.setProgress(100)
@@ -1025,7 +977,10 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 			if sourceDir is None:
 				return
 			if sourceDir not in filename:
-				os.remove(sourceDir + filename)
+				try:
+					os.remove(sourceDir + filename)
+				except OSError as oe:
+					self.session.open(MessageBox, _("%s: %s") % (sourceDir + filename, oe.strerror), type=MessageBox.TYPE_ERROR, simple=True)
 				self.doRefresh()
 			else:
 				self.addJob([filename], [sourceDir])
@@ -1181,7 +1136,7 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 		testfile = filename[:-1]
 		if (filename is None) or (sourceDir is None):
 			return
-		if path.islink(testfile):
+		if os.path.islink(testfile):
 			return
 		self.session.openWithCallback(self.domakeSymlink, MessageBox, movetext + " %s in %s" % (filename, targetDir), type=MessageBox.TYPE_YESNO, default=True, simple=True)
 
@@ -1474,13 +1429,13 @@ class FileCommanderScreenFileSelect(Screen, HelpableScreen, key_actions):
 
 		# set current folder
 		self["list_left_head1"] = Label(path_left)
-		self["list_left_head2"] = List()
+		self["list_left_head2"] = InfoList()
 		self["list_left_select"] = Label()
 		self["list_left_filename"] = Label()
 		self["list_left_free"] = Label()
 
 		self["list_right_head1"] = Label(path_right)
-		self["list_right_head2"] = List()
+		self["list_right_head2"] = InfoList()
 		self["list_right_select"] = Label()
 		self["list_right_filename"] = Label()
 		self["list_right_free"] = Label()
@@ -1780,7 +1735,10 @@ class FileCommanderScreenFileSelect(Screen, HelpableScreen, key_actions):
 		if result:
 			for file in self.delete_files:
 				print('delete:', file)
-				os.remove(file)
+				try:
+					os.remove(file)
+				except OSError as oe:
+					Notifications.AddNotification(MessageBox, _("%s: %s") % (file, oe.strerror), type=MessageBox.TYPE_ERROR, simple=True)
 			self.exit([self.delete_dirs], self.delete_updateDirs)
 
 # ## move select ###
@@ -1926,16 +1884,16 @@ class FileCommanderScreenFileSelect(Screen, HelpableScreen, key_actions):
 
 class FileCommanderFileStatInfo(Screen, key_actions, stat_info):
 	skin = """
-		<screen name="FileCommanderFileStatInfo" position="center,center" size="545,370" title="File/Directory Status Information">
-			<widget name="filename" position="10,0" size="525,46" font="Regular;20"/>
-			<widget source="list" render="Listbox" position="10,60" size="525,300" scrollbarMode="showOnDemand" selectionDisabled="1" transparent="1" >
+		<screen name="FileCommanderFileStatInfo" position="center,center" size="640,430" resolution="1280,720" title="File/Directory Status Information">
+			<widget name="filename" position="10,5" size="620,46" font="Regular;20"/>
+			<widget source="list" render="Listbox" position="10,60" size="620,300" scrollbarMode="showOnDemand" selectionDisabled="1" transparent="1">
 				<convert type="TemplatedMultiContent">
 					{"template": [
 						# 0   100 200 300 400 500
 						# |   |   |   |   |   |
 						# 00000000 1111111111111
 						MultiContentEntryText(pos = (0, 0), size = (200, 25), font = 0, flags = RT_HALIGN_LEFT, text = 0), # index 0 is a label
-						MultiContentEntryText(pos = (225, 0), size = (300, 25), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is the information
+						MultiContentEntryText(pos = (225, 0), size = (385, 25), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is the information
 						],
 						"fonts": [gFont("Regular", 20)],
 						"itemHeight": 25,
@@ -1943,6 +1901,9 @@ class FileCommanderFileStatInfo(Screen, key_actions, stat_info):
 					}
 				</convert>
 			</widget>
+			<widget name="link_sep" position="10,366" size="620,1" backgroundColor="#00a0a0a0"/>
+			<widget name="link_label" position="10,372" size="215,50" font="Regular;20"/>
+			<widget name="link_value" position="235,372" size="395,50" font="Regular;20"/>
 		</screen>
 	"""
 
@@ -1954,7 +1915,7 @@ class FileCommanderFileStatInfo(Screen, key_actions, stat_info):
 
 		self.list = []
 
-		self["list"] = List(self.list)
+		self["list"] = InfoList(self.list)
 		self["filename"] = Label()
 		self["link_sep"] = Label()
 		self["link_label"] = Label()

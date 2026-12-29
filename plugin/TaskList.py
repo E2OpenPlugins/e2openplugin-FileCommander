@@ -18,7 +18,7 @@ from . import _
 
 class TaskListScreen(Screen):
 	skin = """
-		<screen name="TaskListScreen" position="center,center" size="720,600" title="Task list" >
+		<screen name="TaskListScreen" position="center,center" size="720,560" resolution="1280,720" title="Task list">
 			<widget source="tasklist" render="Listbox" position="10,10" size="690,490" zPosition="7" scrollbarMode="showOnDemand">
 				<convert type="TemplatedMultiContent">
 					{"template": [
@@ -32,8 +32,8 @@ class TaskListScreen(Screen):
 					}
 				</convert>
 			</widget>
-			<ePixmap position="10,570" size="140,40" pixmap="buttons/red.png" transparent="1" alphatest="on" />
-			<widget source="key_red" render="Label" position="10,570" zPosition="5" size="140,40" valign="center" halign="center" font="Regular;21" transparent="1"/>
+			<ePixmap position="10,522" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" scale="1" transparent="1" alphatest="blend"/>
+			<widget source="key_red" render="Label" position="40,520" size="260,25" transparent="1" font="Regular;20"/>
 		</screen>"""
 
 	def __init__(self, session, tasklist):

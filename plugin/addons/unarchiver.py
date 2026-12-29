@@ -24,18 +24,18 @@ pversion = "0.0-r1"
 
 class ArchiverMenuScreen(Screen):
 	skin = """
-		<screen position="40,80" size="1200,600" title="" >
+		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_left_head" position="10,10" size="1180,60" font="Regular;20" foregroundColor="#00fff000"/>
 			<widget name="list_left" position="10,85" size="570,470" scrollbarMode="showOnDemand"/>
 			<widget name="unpacking" position="10,250" size="570,30" scrollbarMode="showOnDemand" foregroundColor="#00ffffff"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
 			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
-			<widget source="key_blue" render="Label" position="985,570" size="260,25" transparent="1" font="Regular;20"/>
-			<ePixmap position="70,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" transparent="1" alphatest="on"/>
-			<ePixmap position="365,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" transparent="1" alphatest="on"/>
-			<ePixmap position="660,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" transparent="1" alphatest="on"/>
-			<ePixmap position="955,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" transparent="1" alphatest="on"/>
+			<widget source="key_blue" render="Label" position="985,570" size="205,25" transparent="1" font="Regular;20"/>
+			<ePixmap position="70,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="365,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="660,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="955,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" scale="1" transparent="1" alphatest="blend"/>
 		</screen>"""
 
 	def __init__(self, session, sourcelist, targetlist):
@@ -58,7 +58,7 @@ class ArchiverMenuScreen(Screen):
 		self.errlog = ""
 
 		self.chooseMenuList = MenuList([], enableWrapAround=True, content=eListboxPythonMultiContent)
-		font = skin.fonts.get("FileList", ("Regular", 20, 25))
+		font = skin.fonts.get("FileList", skin.applySkinFactor("Regular", 20, 25))
 		self.chooseMenuList.l.setFont(0, gFont(font[0], font[1]))
 		self.chooseMenuList.l.setItemHeight(font[2])
 		self['list_left'] = self.chooseMenuList
@@ -89,7 +89,7 @@ class ArchiverMenuScreen(Screen):
 		self.chooseMenuList.setList(list(map(self.ListEntry, self.list)))
 
 	def ListEntry(self, entry):
-		x, y, w, h = skin.parameters.get("FcFileListName", (10, 0, 1180, 25))
+		x, y, w, h = skin.parameters.get("FcFileListName", skin.applySkinFactor(10, 0, 1180, 25))
 		x = 10
 		w = self['list_left'].l.getItemSize().width()
 		return [
@@ -101,7 +101,7 @@ class ArchiverMenuScreen(Screen):
 		# print "[ArchiverMenuScreen] UnpackListEntry", entry
 		currentProgress = int(float(100) / float(int(100)) * int(entry))
 		progpercent = str(currentProgress) + "%"
-		x, y, w, h = skin.parameters.get("FcFileListMultiName", (60, 0, 1180, 25))
+		x, y, w, h = skin.parameters.get("FcFileListMultiName", skin.applySkinFactor(60, 0, 1180, 25))
 		x2 = x
 		x = 10
 		w = self['list_left'].l.getItemSize().width()
@@ -144,7 +144,7 @@ class ArchiverMenuScreen(Screen):
 			print("[ArchiverMenuScreen]", msg)
 			self.session.open(MessageBox, msg, MessageBox.TYPE_ERROR, simple=True)
 			return
-		output = list(map(str.splitlines, [o.decode() for o in p.communicate()]))
+		output = list(map(str.splitlines, [o.decode(errors="replace") for o in p.communicate()]))
 		if output[0] and output[1]:
 			output[1].append("----------")
 		self.extractlist = [(l,) for l in output[1] + output[0]]
@@ -201,7 +201,7 @@ class ArchiverMenuScreen(Screen):
 		self.session.open(MessageBox, message, type, timeout=timeout, simple=True)
 
 	def logerrs(self, data):
-		self.errlog += data
+		self.errlog += data.decode(errors="replace")
 
 	def cancel(self):
 		self.close(False)
@@ -209,17 +209,17 @@ class ArchiverMenuScreen(Screen):
 
 class ArchiverInfoScreen(Screen):
 	skin = """
-		<screen position="40,80" size="1200,600" title="" >
+		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_left_head" position="10,10" size="1180,60" font="Regular;20" foregroundColor="#00fff000"/>
 			<widget name="list_left" position="10,85" size="1180,470" scrollbarMode="showOnDemand"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
 			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
-			<widget source="key_blue" render="Label" position="985,570" size="260,25" transparent="1" font="Regular;20"/>
-			<ePixmap position="70,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" transparent="1" alphatest="on"/>
-			<ePixmap position="365,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" transparent="1" alphatest="on"/>
-			<ePixmap position="660,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" transparent="1" alphatest="on"/>
-			<ePixmap position="955,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" transparent="1" alphatest="on"/>
+			<widget source="key_blue" render="Label" position="985,570" size="205,25" transparent="1" font="Regular;20"/>
+			<ePixmap position="70,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="365,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="660,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="955,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" scale="1" transparent="1" alphatest="blend"/>
 		</screen>"""
 
 	def __init__(self, session, list, sourceDir, filename):
@@ -235,7 +235,7 @@ class ArchiverInfoScreen(Screen):
 		Screen.__init__(self, session)
 
 		self.chooseMenuList = MenuList([], enableWrapAround=True, content=eListboxPythonMultiContent)
-		font = skin.fonts.get("FileList", ("Regular", 20, 25))
+		font = skin.fonts.get("FileList", skin.applySkinFactor("Regular", 20, 25))
 		self.chooseMenuList.l.setFont(0, gFont(font[0], font[1]))
 		self.chooseMenuList.l.setItemHeight(font[2])
 		self['list_left'] = self.chooseMenuList
@@ -261,7 +261,7 @@ class ArchiverInfoScreen(Screen):
 			self.chooseMenuList.setList(list(map(self.ListEntry, self.list)))
 
 	def ListEntry(self, entry):
-		x, y, w, h = skin.parameters.get("FcFileListName", (10, 0, 1180, 25))
+		x, y, w, h = skin.parameters.get("FcFileListName", skin.applySkinFactor(10, 0, 1180, 25))
 		x = 10
 		w = self['list_left'].l.getItemSize().width()
 		flags = RT_HALIGN_LEFT
