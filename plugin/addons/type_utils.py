@@ -26,7 +26,7 @@ from Tools.BoundFunction import boundFunction
 
 # Various
 from Plugins.Extensions.FileCommander.InputBox import InputBoxWide
-from enigma import eTimer, ePicLoad, getDesktop, gFont, eSize
+from enigma import eTimer, ePicLoad
 
 from Tools.TextBoundary import getTextBoundarySize
 
@@ -84,17 +84,17 @@ class MoviePlayer(Movie_Audio_Player):
 class vEditor(Screen, HelpableScreen):
 
 	skin = """
-		<screen position="40,80" size="1200,600" title="">
+		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_head" position="10,10" size="1170,45" font="Regular;20" foregroundColor="#00fff000"/>
 			<widget name="filedata"  scrollbarMode="showOnDemand" position="10,60" size="1160,500" itemHeight="25"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
 			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
-			<widget source="key_blue" render="Label" position="985,570" size="260,25" transparent="1" font="Regular;20"/>
-			<ePixmap position="70,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" transparent="1" alphatest="on"/>
-			<ePixmap position="365,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" transparent="1" alphatest="on"/>
-			<ePixmap position="660,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" transparent="1" alphatest="on"/>
-			<ePixmap position="955,570" size="260,25" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" transparent="1" alphatest="on"/>
+			<widget source="key_blue" render="Label" position="985,570" size="205,25" transparent="1" font="Regular;20"/>
+			<ePixmap position="70,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_red.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="365,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_green.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="660,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_yellow.png" scale="1" transparent="1" alphatest="blend"/>
+			<ePixmap position="955,572" size="20,20" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/FileCommander/pic/button_blue.png" scale="1" transparent="1" alphatest="blend"/>
 			### do not remove this line. Set x-size and font same as is set "input" in InputBoxWide screen ###
 			<widget name="InputBoxWide_input" position="0,0" size="1080,0" font="Regular;22"/>
 			###
@@ -401,16 +401,14 @@ class SetupEditor(ConfigListScreen, Screen):
 
 
 class ImageViewer(Screen, HelpableScreen):
-	s, w, h = 30, getDesktop(0).size().width(), getDesktop(0).size().height()
 	skin = """
-		<screen position="0,0" size="%d,%d" flags="wfNoBorder">
-			<eLabel position="0,0" zPosition="0" size="%d,%d" backgroundColor="#00000000" />
-			<widget name="image" position="%d,%d" size="%d,%d" zPosition="1" alphatest="on" />
-			<widget name="status" position="%d,%d" size="20,20" zPosition="2" pixmap="icons/record.png" alphatest="on" />
-			<widget name="icon" position="%d,%d" size="20,20" zPosition="2" pixmap="icons/ico_mp_play.png"  alphatest="on" />
-			<widget source="message" render="Label" position="%d,%d" size="%d,25" font="Regular;20" halign="left" foregroundColor="#0038FF48" zPosition="2" noWrap="1" transparent="1" />
-		</screen>
-		""" % (w, h, w, h, s, s, w - (s * 2), h - (s * 2), s + 5, s + 2, s + 25, s + 2, s + 45, s, w - (s * 2) - 50)
+		<screen position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder">
+			<eLabel position="0,0" zPosition="0" size="1280,720" backgroundColor="#00000000"/>
+			<widget name="image" position="30,30" size="1220,660" zPosition="1" alphatest="on"/>
+			<widget name="status" position="35,32" size="20,20" zPosition="2" pixmap="icons/record.png" scale="1" alphatest="blend"/>
+			<widget name="icon" position="55,32" size="20,20" zPosition="2" pixmap="icons/ico_mp_play.png" scale="1" alphatest="blend"/>
+			<widget source="message" render="Label" position="80,30" size="1170,25" font="Regular;20" halign="left" foregroundColor="#0038FF48" zPosition="2" noWrap="1" transparent="1"/>
+		</screen>"""
 
 	def __init__(self, session, fileList, index, path, filename):
 		Screen.__init__(self, session)

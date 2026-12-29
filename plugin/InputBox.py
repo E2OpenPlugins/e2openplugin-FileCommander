@@ -21,7 +21,7 @@ class InputBox(InputBoxBase):
 
 class InputBoxWide(InputBox):
 	skin = """
-		<screen position="center,center" size=" 1100, 95" title="Input">
+		<screen position="center,center" size="1100,95" resolution="1280,720" title="Input">
 			<widget name="text" position="10,10" size="1080,22" font="Regular;18" />
 			<widget name="input" position="10,50" size="1080,24" font="Regular;22" />
 		</screen>"""
