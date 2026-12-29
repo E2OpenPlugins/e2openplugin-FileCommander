@@ -7,6 +7,7 @@ from Components.config import config, getConfigListEntry
 from Components.Label import Label
 from Components.ActionMap import ActionMap, HelpableActionMap
 from Components.MenuList import MenuList
+from Components.MovieList import IMAGE_EXTENSIONS
 from Components.AVSwitch import AVSwitch
 from Components.Pixmap import Pixmap
 from Components.Sources.StaticText import StaticText
@@ -440,7 +441,6 @@ class ImageViewer(Screen, HelpableScreen):
 		self.filename = filename
 		self.fileListLen = 0
 		self.currentIndex = 0
-		self.directoryCount = 0
 
 		self.displayNow = True
 
@@ -455,14 +455,13 @@ class ImageViewer(Screen, HelpableScreen):
 		self.onFirstExecBegin.append(self.firstExecBegin)
 
 	def firstExecBegin(self):
-		# Ensure that Plugins.Extensions.PicturePlayer exists and
-		# that the config.pic config variables have been initialised.
+		# Use the settings of the PicturePlayer extension if it is installed.
+		self.resize, self.infoline, self.loop = 1, True, True
 		try:
-			import Plugins.Extensions.PicturePlayer.ui
-		except:
-			self.session.open(MessageBox, _("The Image Viewer component of the File Commander requires the PicturePlayer extension. Install PicturePlayer to enable this operation."), MessageBox.TYPE_ERROR)
-			self.close()
-			return
+			import Plugins.Extensions.PicturePlayer.ui  # noqa: F401
+			self.resize, self.infoline, self.loop = int(config.pic.resize.value), config.pic.infoline.value, config.pic.loop.value
+		except ImportError:
+			print("[FileCommander] PicturePlayer is not installed, using default picture settings")
 
 		if self.fileListLen >= 0:
 			self.setPictureLoadPara()
@@ -483,7 +482,11 @@ class ImageViewer(Screen, HelpableScreen):
 	def keyYellow(self):
 		if self.fileListLen < 0:
 			return
-		from Plugins.Extensions.PicturePlayer.ui import Pic_Exif
+		try:
+			from Plugins.Extensions.PicturePlayer.ui import Pic_Exif
+		except ImportError:
+			self.session.open(MessageBox, _("The Image Viewer component of the File Commander requires the PicturePlayer extension. Install PicturePlayer to enable this operation."), MessageBox.TYPE_ERROR)
+			return
 		self.session.open(Pic_Exif, self.pictureLoad.getInfo(self.fileList[self.lsatIndex]))
 
 	def keyBlue(self):
@@ -508,41 +511,22 @@ class ImageViewer(Screen, HelpableScreen):
 			sc[0],
 			sc[1],
 			0,
-			int(config.pic.resize.value),
+			self.resize,
 			'#00000000'
 		])
 		self["icon"].hide()
-		if not config.pic.infoline.value:
+		if not self.infoline:
 			self["message"].setText("")
 		self.startDecode()
 
 	def makeFileList(self, fileList, path):
-		i = 0
-		start_pic = -1
+		self.currentIndex = 0
 		for x in fileList:
-			l = len(fileList[0])
-			if x[0][0] is not None:
-				testfilename = x[0][0].lower()
-			else:
-				testfilename = x[0][0]  # "empty"
-			if l == 3 or l == 2:
-				if not x[0][1] and ((testfilename.endswith(".jpg")) or (testfilename.endswith(".jpeg")) or (testfilename.endswith(".jpe")) or (testfilename.endswith(".png")) or (testfilename.endswith(".bmp"))):
-					if self.filename == x[0][0]:
-						start_pic = i
-					i += 1
-					self.fileList.append(path + x[0][0])
-				else:
-					self.directoryCount += 1
-			else:
-				testfilename = x[4].lower()
-				if (testfilename.endswith(".jpg")) or (testfilename.endswith(".jpeg")) or (testfilename.endswith(".jpe")) or (testfilename.endswith(".png")) or (testfilename.endswith(".bmp")):
-					if self.filename == x[0][0]:
-						start_pic = i
-					i += 1
-					self.fileList.append(x[4])
-		self.currentIndex = start_pic
-		if self.currentIndex < 0 or start_pic < 0:
-			self.currentIndex = 0
+			name, isDir = x[0][:2]
+			if name and not isDir and os.path.splitext(name)[1].lower() in IMAGE_EXTENSIONS:
+				if self.filename == name:
+					self.currentIndex = len(self.fileList)
+				self.fileList.append(path + name)
 		self.fileListLen = len(self.fileList) - 1
 
 	def showPicture(self):
@@ -584,7 +568,8 @@ class ImageViewer(Screen, HelpableScreen):
 
 	def cbSlideShow(self):
 		print("slide to next Picture index=" + str(self.lsatIndex))
-		if not config.pic.loop.value and self.lsatIndex == self.fileListLen:
-			self.PlayPause()
+		if not self.loop and self.lsatIndex == self.fileListLen:
+			self.keyBlue()  # last picture, stop the slide show
+			return
 		self.displayNow = True
 		self.showPicture()
