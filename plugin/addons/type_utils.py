@@ -27,13 +27,14 @@ from Tools.BoundFunction import boundFunction
 
 # Various
 from Plugins.Extensions.FileCommander.InputBox import InputBoxWide
-from enigma import eTimer, ePicLoad
+from enigma import eTimer, ePicLoad, ePoint, eSize
 
 from Tools.TextBoundary import getTextBoundarySize
 
 import skin
 
 from shutil import copyfile
+from struct import error as struct_error, unpack
 import os
 
 # for locale (gettext)
@@ -406,7 +407,36 @@ class SetupEditor(ConfigListScreen, Screen):
 		self.close(False)
 
 
+def getImageSize(filename):
+	"""Return (width, height) from the header of a png, gif, bmp or jpeg file, None if unknown."""
+	try:
+		with open(filename, "rb") as f:
+			head = f.read(26)
+			if head.startswith(b"\x89PNG"):
+				return unpack(">II", head[16:24])
+			if head.startswith(b"GIF"):
+				return unpack("<HH", head[6:10])
+			if head.startswith(b"BM"):
+				width, height = unpack("<ii", head[18:26])
+				return width, abs(height)
+			if head.startswith(b"\xff\xd8"):
+				f.seek(2)
+				while True:
+					mark, code, length = unpack(">BBH", f.read(4))
+					if mark != 0xff:
+						return None
+					if 0xc0 <= code <= 0xcf and code not in (0xc4, 0xc8, 0xcc):  # start of frame
+						height, width = unpack(">xHH", f.read(5))
+						return width, height
+					f.seek(length - 2, 1)
+	except (OSError, struct_error) as err:
+		print("[FileCommander] can't get the image size of %s: %s" % (filename, err))
+	return None
+
+
 class ImageViewer(Screen, HelpableScreen):
+	originalSize = False  # kept until the GUI is restarted
+
 	skin = """
 		<screen position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder">
 			<eLabel position="0,0" zPosition="0" size="1280,720" backgroundColor="#00000000"/>
@@ -420,12 +450,14 @@ class ImageViewer(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		HelpableScreen.__init__(self)
 
-		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions"], {
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "NavigationActions"], {
 			"cancel": (self.keyCancel, _("Exit picture viewer")),
 			"left": (self.keyLeft, _("Show previous picture")),
 			"right": (self.keyRight, _("Show next picture")),
 			"blue": (self.keyBlue, _("Start/stop slide show")),
 			"yellow": (self.keyYellow, _("Show image information")),
+			"pageUp": (self.toggleSize, _("Toggle original size/full screen")),
+			"pageDown": (self.toggleSize, _("Toggle original size/full screen")),
 		}, -1)
 
 		self["icon"] = Pixmap()
@@ -443,8 +475,11 @@ class ImageViewer(Screen, HelpableScreen):
 		self.currentIndex = 0
 
 		self.displayNow = True
+		self.decoding = False
+		self.restartDecode = False
 
 		self.makeFileList(fileList, path)
+		self.lsatIndex = self.currentIndex
 
 		self.pictureLoad = ePicLoad()
 		self.pictureLoad.PictureData.get().append(self.finishDecode)
@@ -499,21 +534,23 @@ class ImageViewer(Screen, HelpableScreen):
 			self["icon"].show()
 			self.keyRight()
 
+	def toggleSize(self):
+		if self.fileListLen < 0:
+			return
+		ImageViewer.originalSize = not ImageViewer.originalSize
+		# the next picture is already decoded for the other size
+		self.currentImage = []
+		self.currentIndex = self.lsatIndex
+		self.displayNow = True
+		self.startDecode()
+
 	def keyCancel(self):
 		del self.pictureLoad
 		self.close(self.startIndex)
 
 	def setPictureLoadPara(self):
-		sc = AVSwitch().getFramebufferScale()
-		self.pictureLoad.setPara([
-			self["image"].instance.size().width(),
-			self["image"].instance.size().height(),
-			sc[0],
-			sc[1],
-			0,
-			self.resize,
-			'#00000000'
-		])
+		pos, size = self["image"].instance.position(), self["image"].instance.size()
+		self.imageArea = (pos.x(), pos.y(), size.width(), size.height())
 		self["icon"].hide()
 		if not self.infoline:
 			self["message"].setText("")
@@ -535,7 +572,12 @@ class ImageViewer(Screen, HelpableScreen):
 			self["message"].setText(self.currentImage[0])
 			self.setTitle(self.currentImage[0])
 			self.lsatIndex = self.currentImage[1]
-			self["image"].instance.setPixmap(self.currentImage[2].__deref__())
+			ptr = self.currentImage[2]
+			x, y, width, height = self.imageArea
+			picWidth, picHeight = ptr.size().width(), ptr.size().height()
+			self["image"].instance.resize(eSize(picWidth, picHeight))
+			self["image"].instance.move(ePoint(x + (width - picWidth) // 2, y + (height - picHeight) // 2))
+			self["image"].instance.setPixmap(ptr.__deref__())
 			self.currentImage = []
 
 			self.currentIndex += 1
@@ -546,7 +588,12 @@ class ImageViewer(Screen, HelpableScreen):
 
 	def finishDecode(self, picInfo=""):
 		self["status"].hide()
+		self.decoding = False
 		ptr = self.pictureLoad.getData()
+		if self.restartDecode:
+			self.restartDecode = False
+			self.startDecode()
+			return
 		if ptr is not None:
 			text = ""
 			try:
@@ -561,9 +608,21 @@ class ImageViewer(Screen, HelpableScreen):
 			self.showPicture()
 
 	def startDecode(self):
+		if self.decoding:  # ePicLoad can't be interrupted, finishDecode() starts it again
+			self.restartDecode = True
+			return
 		if len(self.fileList) == 0:
 			self.currentIndex = 0
-		self.pictureLoad.startDecode(self.fileList[self.currentIndex])
+		filename = self.fileList[self.currentIndex]
+		width, height = self.imageArea[2:]
+		aspect = AVSwitch().getFramebufferScale()
+		if self.originalSize:
+			size = getImageSize(filename)
+			if size and 0 < size[0] <= width and 0 < size[1] <= height:  # larger pictures have to be reduced anyway
+				width, height = size
+				aspect = (1, 1)
+		self.pictureLoad.setPara([width, height, aspect[0], aspect[1], 0, self.resize, '#00000000'])
+		self.decoding = self.pictureLoad.startDecode(filename) == 0
 		self["status"].show()
 
 	def cbSlideShow(self):

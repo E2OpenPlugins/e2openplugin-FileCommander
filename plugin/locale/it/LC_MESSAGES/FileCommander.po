@@ -1351,6 +1351,10 @@ msgstr "Ordina i file a destra per nome, data o dimensione"
 msgid "Start/stop slide show"
 msgstr "Avvia/arresta la presentazione"
 
+#: ../addons/type_utils.py
+msgid "Toggle original size/full screen"
+msgstr "Passa da dimensione originale a schermo intero"
+
 #: ../ui.py:730
 msgid "Storage devices"
 msgstr "Dispositivi di archiviazione"

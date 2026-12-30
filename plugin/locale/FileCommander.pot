@@ -1335,6 +1335,10 @@ msgstr ""
 msgid "Start/stop slide show"
 msgstr ""
 
+#: ../addons/type_utils.py
+msgid "Toggle original size/full screen"
+msgstr ""
+
 #: ../ui.py:730
 msgid "Storage devices"
 msgstr ""
