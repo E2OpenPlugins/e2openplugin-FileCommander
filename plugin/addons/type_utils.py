@@ -88,7 +88,7 @@ class vEditor(Screen, HelpableScreen):
 	skin = """
 		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_head" position="10,10" size="1170,45" font="Regular;20" foregroundColor="#00fff000"/>
-			<widget name="filedata"  scrollbarMode="showOnDemand" position="10,60" size="1160,500" itemHeight="25"/>
+			<widget name="filedata"  scrollbarMode="showOnDemand" position="10,60" size="1160,494" itemHeight="26"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
 			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>
