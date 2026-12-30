@@ -26,7 +26,7 @@ class ArchiverMenuScreen(Screen):
 	skin = """
 		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_left_head" position="10,10" size="1180,60" font="Regular;20" foregroundColor="#00fff000"/>
-			<widget name="list_left" position="10,85" size="570,470" scrollbarMode="showOnDemand"/>
+			<widget name="list_left" position="10,85" size="570,468" itemHeight="26" scrollbarMode="showOnDemand"/>
 			<widget name="unpacking" position="10,250" size="570,30" scrollbarMode="showOnDemand" foregroundColor="#00ffffff"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
@@ -211,7 +211,7 @@ class ArchiverInfoScreen(Screen):
 	skin = """
 		<screen position="40,80" size="1200,600" resolution="1280,720" title="">
 			<widget name="list_left_head" position="10,10" size="1180,60" font="Regular;20" foregroundColor="#00fff000"/>
-			<widget name="list_left" position="10,85" size="1180,470" scrollbarMode="showOnDemand"/>
+			<widget name="list_left" position="10,85" size="1180,468" itemHeight="26" scrollbarMode="showOnDemand"/>
 			<widget source="key_red" render="Label" position="100,570" size="260,25" transparent="1" font="Regular;20"/>
 			<widget source="key_green" render="Label" position="395,570" size="260,25"  transparent="1" font="Regular;20"/>
 			<widget source="key_yellow" render="Label" position="690,570" size="260,25" transparent="1" font="Regular;20"/>

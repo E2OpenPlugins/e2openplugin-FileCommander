@@ -19,7 +19,7 @@ from . import _
 class TaskListScreen(Screen):
 	skin = """
 		<screen name="TaskListScreen" position="center,center" size="720,560" resolution="1280,720" title="Task list">
-			<widget source="tasklist" render="Listbox" position="10,10" size="690,490" zPosition="7" scrollbarMode="showOnDemand">
+			<widget source="tasklist" render="Listbox" position="10,10" size="690,500" zPosition="7" scrollbarMode="showOnDemand">
 				<convert type="TemplatedMultiContent">
 					{"template": [
 							MultiContentEntryText(pos = (5, 1), size = (675, 24), font=1, flags = RT_HALIGN_LEFT, text = 1), # name

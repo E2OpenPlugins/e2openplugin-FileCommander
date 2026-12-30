@@ -358,8 +358,8 @@ class FileCommanderScreen(Screen, HelpableScreen, key_actions):
 				}
 			</convert>
 		</widget>
-		<widget name="list_left" position="10,70" size="570,466" itemHeight="31" scrollbarMode="showOnDemand"/>
-		<widget name="list_right" position="610,70" size="570,466" itemHeight="31" scrollbarMode="showOnDemand"/>
+		<widget name="list_left" position="10,70" size="570,450" itemHeight="30" scrollbarMode="showOnDemand"/>
+		<widget name="list_right" position="610,70" size="570,450" itemHeight="30" scrollbarMode="showOnDemand"/>
 		<widget name="list_left_free" position="10,536" size="100,17" font="Regular;15"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
 		<widget name="list_right_free" position="610,536" size="100,17" font="Regular;15"/><!-- for FileCommanderScreenFileSelect, do not remove it -->
 		<widget name="sort_left" position="10,536" size="570,17" halign="center" font="Regular;15" foregroundColor="#00cccc00"/>
