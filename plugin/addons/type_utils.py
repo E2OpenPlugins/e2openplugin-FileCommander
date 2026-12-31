@@ -621,7 +621,10 @@ class ImageViewer(Screen, HelpableScreen):
 			if size and 0 < size[0] <= width and 0 < size[1] <= height:  # larger pictures have to be reduced anyway
 				width, height = size
 				aspect = (1, 1)
-		self.pictureLoad.setPara([width, height, aspect[0], aspect[1], 0, self.resize, '#00000000'])
+		# svg is already rendered at the requested size, and the "better" mode of ePicLoad reads
+		# the alpha channel behind the end of the picture, that can crash enigma2
+		resize = 0 if os.path.splitext(filename)[1].lower() == ".svg" else self.resize
+		self.pictureLoad.setPara([width, height, aspect[0], aspect[1], 0, resize, '#00000000'])
 		self.decoding = self.pictureLoad.startDecode(filename) == 0
 		self["status"].show()
 
